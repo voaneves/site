@@ -76,6 +76,8 @@ for (const route of ROUTES) {
 
     // (3) Focus not obscured (2.4.11: not entirely hidden)
     test('focus not obscured by sticky nav or cursor', async ({ page }) => {
+      // Up to 80 Tabs, each waiting for the scroll to settle: ~22 s alone, so the 30 s default trips under parallel load.
+      test.setTimeout(90_000);
       await page.setViewportSize({ width: 1366, height: 800 });
       await page.goto(route);
       await settle(page);
@@ -163,7 +165,7 @@ for (const route of ROUTES) {
       const clipped = await page.evaluate(() => {
         const out: string[] = [];
         document.querySelectorAll('body *').forEach((el) => {
-          if (el.closest('[aria-hidden="true"],.vn-marquee,.vn-marquee-stack,svg,canvas')) return;
+          if (el.closest('[aria-hidden="true"],.vn-sr-only,.vn-marquee,.vn-marquee-stack,svg,canvas')) return; // sr-only clips by design
           const cs = getComputedStyle(el);
           if (!/^(hidden|clip)$/.test(cs.overflowY)) return;
           if (cs.display === 'none') return;

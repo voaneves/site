@@ -4,7 +4,6 @@ export function init(): void {
   mqToggle?.addEventListener('click', () => {
     if (!mqRoot) return;
     const paused = mqRoot.classList.toggle('is-paused');
-    mqToggle.setAttribute('aria-pressed', String(paused));
     mqToggle.textContent = paused
       ? (mqToggle.dataset.labelResume || 'Resume')
       : (mqToggle.dataset.labelPause || 'Pause');

@@ -42,14 +42,18 @@ test('theme toggle switches theme, updates theme-color, and persists across relo
   await expect(page.locator('html')).toHaveAttribute('data-theme', expectedNext);
 });
 
-test('marquee pause/resume button toggles aria-pressed and paused state', async ({ page }) => {
+test('marquee pause/resume button swaps its label and paused state', async ({ page }) => {
   await page.goto('/');
   const toggle = page.locator('[data-marquee-toggle]');
   const root = page.locator('[data-vn-marquee-root]');
 
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(toggle).not.toHaveAttribute('aria-pressed');
+  const pauseLabel = await toggle.getAttribute('data-label-pause');
+  const resumeLabel = await toggle.getAttribute('data-label-resume');
+  await expect(toggle).toHaveText(pauseLabel ?? '');
   await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveText(resumeLabel ?? '');
+  await expect(toggle).not.toHaveAttribute('aria-pressed');
   await expect(root).toHaveClass(/is-paused/);
 });
 

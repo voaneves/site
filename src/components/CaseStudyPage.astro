@@ -28,7 +28,7 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
           <span aria-hidden="true">/</span>
           <a href={`${homeHref}#projetos`}>{c.caseUi.breadcrumbProjects}</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{project.index}</span>
+          <span aria-current="page"><span aria-hidden="true">{project.index}</span><span class="vn-sr-only">{project.title}</span></span>
         </nav>
         <a class="vn-btn vn-btn--ghost vn-btn--sm vn-case-back" href={`${homeHref}#projetos`}>
           <span aria-hidden="true">←</span>

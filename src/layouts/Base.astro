@@ -18,6 +18,11 @@ export interface Props {
   preloadHeroImage?: string;
   preloadHeroSrcset?: string;
   preloadHeroSizes?: string;
+  /** Social card image (site path) and its alt/size; defaults to the generic og-img. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
 }
 
 const {
@@ -29,6 +34,10 @@ const {
   preloadHeroImage,
   preloadHeroSrcset,
   preloadHeroSizes,
+  ogImage,
+  ogImageAlt: ogImageAltProp,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
 } = Astro.props;
 
 const t = UI[locale];
@@ -40,13 +49,15 @@ const pageDescription = description ?? t.metaDescHome;
 
 const siteOrigin = Astro.site ?? 'https://voaneves.com';
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const ogImageUrl = new URL('/assets/img/og-img.webp', siteOrigin).toString();
-const ogImageAlt = locale === 'en' ? 'Victor Neves, full stack developer and web designer' : 'Victor Neves, desenvolvedor full stack e webdesigner';
+const ogImageUrl = new URL(ogImage ?? '/assets/img/og-img.webp', siteOrigin).toString();
+const personImageUrl = new URL('/assets/img/og-img.webp', siteOrigin).toString();
+const ogImageAlt = ogImageAltProp ?? (locale === 'en' ? 'Victor Neves, full stack developer and web designer' : 'Victor Neves, desenvolvedor full stack e webdesigner');
 const alternates = routeAlternates(canonicalUrl);
 // An error page has no canonical: its pathname (/404/) is not a URL that exists.
 const isErrorPage = /^\/404\/?$/.test(Astro.url.pathname);
 const targetLocale: Locale = locale === 'en' ? 'pt-br' : 'en';
 const switchHref = alternatePathForLocale(Astro.url.pathname, targetLocale);
+const switchLang = targetLocale === 'en' ? 'en' : 'pt-BR';
 const homePrefix = locale === 'en' ? '/en/' : '/';
 const privacyHref = locale === 'en' ? '/en/privacy/' : '/privacidade/';
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -76,9 +87,9 @@ const defaultSchema = [
     name: 'Victor Neves',
     alternateName: ['Victor Otávio Andrade das Neves', 'voaneves'],
     url: 'https://voaneves.com',
-    image: ogImageUrl,
+    image: personImageUrl,
     jobTitle: seo.jobTitle,
-    description: pageDescription,
+    description: t.metaDescHome,
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: seo.alumniOf,
@@ -144,9 +155,20 @@ const breadcrumbSchema = breadcrumbLeaf && {
     { '@type': 'ListItem', position: 3, name: breadcrumbLeaf, item: canonicalUrl },
   ],
 };
+// The Person keeps one stable description; a page-specific one goes on its own WebPage node (the home's equals
+// the Person's, so the home skips it to stay inside budget.json).
+const webPageSchema = !isHome && !isErrorPage && {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: canonicalUrl,
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: seo.inLanguage,
+  about: { '@id': personId },
+};
 const graphs = schemaJson.length > 0
   ? schemaJson
-  : [...defaultSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+  : [...defaultSchema, ...(webPageSchema ? [webPageSchema] : []), ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 <!doctype html>
@@ -169,8 +191,8 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   <meta property="og:description" content={pageDescription} />
   {!isErrorPage && <meta property="og:url" content={canonicalUrl} />}
   <meta property="og:image" content={ogImageUrl} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content={String(ogImageWidth)} />
+  <meta property="og:image:height" content={String(ogImageHeight)} />
   <meta property="og:image:alt" content={ogImageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
@@ -197,15 +219,14 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
         const clean = () => document.documentElement.classList.remove('vn-vt');
         e.viewTransition.finished.then(clean, clean);
       });
+      let s = null;
       try {
-        const s = localStorage.getItem('vn-theme');
-        const m = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = m;
-        document.querySelector('meta[name=theme-color]')?.setAttribute('content', m === 'dark' ? '#0a0a0a' : '#fdfbf6');
+        s = localStorage.getItem('vn-theme');
         if (localStorage.getItem('vn-fonts') === '1') document.documentElement.classList.add('vn-fonts');
-      } catch {
-        document.documentElement.dataset.theme = 'light';
-      }
+      } catch {}
+      const m = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = m;
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', m === 'dark' ? '#0a0a0a' : '#fdfbf6');
     })();
   </script>
   {cfBeaconToken && (
@@ -239,7 +260,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
       </nav>
 
       <div class="vn-navbar__actions">
-        <a class="vn-btn vn-btn--ghost vn-btn--sm" href={switchHref} aria-label={t.langSwitchLabel}>
+        <a class="vn-btn vn-btn--ghost vn-btn--sm" href={switchHref} hreflang={switchLang} lang={switchLang} aria-label={t.langSwitchLabel}>
           {t.langSwitchText}
         </a>
         <button
@@ -300,7 +321,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
         <Icon name="cloud-download" size={18} />
         <span>{t.downloadCv}</span>
       </a>
-      <a class="vn-btn vn-btn--ghost vn-btn--sm vn-drawer-btn-light" href={switchHref} aria-label={t.langSwitchLabel}>
+      <a class="vn-btn vn-btn--ghost vn-btn--sm vn-drawer-btn-light" href={switchHref} hreflang={switchLang} lang={switchLang} aria-label={t.langSwitchLabel}>
         {t.langSwitchText}
       </a>
     </div>

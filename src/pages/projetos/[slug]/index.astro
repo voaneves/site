@@ -33,6 +33,10 @@ const { project, prevProject, nextProject } = Astro.props;
   preloadHeroImage={project.image}
   preloadHeroSrcset={caseImageSrcset(project.image)}
   preloadHeroSizes={CASE_IMAGE_SIZES}
+  ogImage={project.image}
+  ogImageAlt={project.imageAlt}
+  ogImageWidth={1600}
+  ogImageHeight={800}
 >
   <CaseStudyPage
     locale="pt-br"

@@ -136,7 +136,7 @@ eachPage('inline CSS url() targets that are files exist in dist', (p) => {
 // ---- JSON-LD ----------------------------------------------------------------------------------------
 // Person + ProfessionalService + WebSite everywhere; BreadcrumbList on the case pages.
 const expectedLdTypes = (p) =>
-  ['Person', 'ProfessionalService', 'WebSite', ...(p.kind === 'project' ? ['BreadcrumbList'] : [])].sort();
+  ['Person', 'ProfessionalService', 'WebSite', ...(p.kind === 'project' ? ['BreadcrumbList'] : []), ...(p.kind !== 'home' && p.kind !== '404' ? ['WebPage'] : [])].sort();
 
 eachPage('JSON-LD: parseable blocks with schema.org @context', (p) => {
   assert.equal(ldBlocks(p).length, expectedLdTypes(p).length);
@@ -217,7 +217,20 @@ eachPage('JSON-LD language fields agree with the page locale', (p) => {
   for (const l of langs) assert.equal(l, localeOf(p.route));
 });
 
-eachPage('JSON-LD description mirrors the page meta description for page-specific content', (p) => {
-  const person = ldDocs(p).find((d) => d['@type'] === 'Person');
-  assert.equal(person.description, p.meta('description'));
+eachPage('JSON-LD: Person description is stable; page-specific description lives on the WebPage node', (p) => {
+  const docs = ldDocs(p);
+  const person = docs.find((d) => d['@type'] === 'Person');
+  const webPage = docs.find((d) => d['@type'] === 'WebPage');
+  const { kind } = p;
+  if (kind === 'home') {
+    assert.equal(person.description, p.meta('description'));
+    assert.equal(webPage, undefined);
+  } else if (kind === '404') {
+    assert.equal(webPage, undefined);
+  } else {
+    assert.equal(webPage.description, p.meta('description'));
+    assert.equal(webPage.url, `${ORIGIN}${p.route}`);
+    assert.equal(webPage.about['@id'], person['@id']);
+    assert.notEqual(person.description, p.meta('description'));
+  }
 });

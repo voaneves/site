@@ -136,14 +136,35 @@ eachPage(
   IDX,
 );
 
-eachPage('og:image is absolute, exists in dist and declares 1200x630', (p) => {
+// Pixel size of a WebP (VP8, VP8L or VP8X header).
+const webpSize = (file) => {
+  const b = fs.readFileSync(file);
+  assert.equal(b.toString('ascii', 8, 12), 'WEBP', `${file} is not a WebP`);
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (chunk === 'VP8L') {
+    const n = b.readUInt32LE(21);
+    return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1];
+  }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+};
+
+eachPage('og:image is absolute, exists in dist, declares its real size and is at least 1200x630', (p) => {
   const img = p.meta('og:image');
-  assert.match(img, /^https:\/\/voaneves\.com\/.+\.(webp|png|jpe?g)$/);
+  assert.match(img, /^https:\/\/voaneves\.com\/.+\.webp$/);
   const f = resolveInDist(new URL(img).pathname);
   assert.ok(f, `og:image ${img} not in dist`);
   assert.ok(fs.statSync(f).size > 1024, 'og:image suspiciously small');
-  assert.equal(p.meta('og:image:width'), '1200');
-  assert.equal(p.meta('og:image:height'), '630');
+  const [w, h] = webpSize(f);
+  assert.equal(p.meta('og:image:width'), String(w));
+  assert.equal(p.meta('og:image:height'), String(h));
+  assert.ok(w >= 1200 && h >= 630, `og:image ${w}x${h} below 1200x630`);
+  assert.ok(p.meta('og:image:alt')?.length > 10, 'og:image:alt missing');
+  assert.equal(p.meta('twitter:image'), img);
+});
+
+eachPage('case pages share their own project image; every other page the generic card', (p) => {
+  assert.equal(p.meta('og:image').endsWith('/assets/img/og-img.webp'), p.kind !== 'project');
 });
 
 eachPage('Twitter card: summary_large_image with title, description and image', (p) => {

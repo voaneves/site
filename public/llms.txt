@@ -11,8 +11,8 @@
 - [Projeto Dashboards e BI](https://voaneves.com/projetos/dashboards/): mais de 40 painéis em Power BI e Qlik Sense.
 - [Projeto CAATO](https://voaneves.com/projetos/caato/): Lighthouse de 43 para 92.
 - [Projeto Mota & Godinho](https://voaneves.com/projetos/mota-godinho/): Lighthouse de 62 para 91.
-- [Projeto Boas Obras](https://voaneves.com/projetos/boas-obras/)
-- [Projeto Midflow](https://voaneves.com/projetos/midflow/)
+- [Projeto Boas Obras](https://voaneves.com/projetos/boas-obras/): identidade visual e portal estático de custo zero para organização social.
+- [Projeto Midflow](https://voaneves.com/projetos/midflow/): estúdio criativo com IA que transforma briefings de PMEs em posts e Stories.
 
 ## Perfis
 

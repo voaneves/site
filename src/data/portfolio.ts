@@ -294,7 +294,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       pauseLabel: 'Pausar letreiro',
       resumeLabel: 'Retomar letreiro',
       tracks: [
-        ['DATA SCIENCE', 'BPM & PROCESSOS', 'DESIGN SYSTEMS', 'FULL-STACK WEB', 'TRANSFORMACAO DIGITAL'],
+        ['DATA SCIENCE', 'BPM & PROCESSOS', 'DESIGN SYSTEMS', 'FULL-STACK WEB', 'TRANSFORMAÇÃO DIGITAL'],
         ['JAVA · PHP · LARAVEL', 'ANGULAR · REACT · NEXT.JS', 'ASTRO · JAMSTACK · TYPESCRIPT', 'PYTHON · FASTAPI', 'POWER BI · QLIK SENSE'],
         ['GITOPS · SERVERLESS', 'AWS · CLOUDFLARE · DOCKER', 'LEAN SIX SIGMA', 'IA GENERATIVA & LLMS', 'FIGMA · WCAG 2.2 AA'],
       ],
