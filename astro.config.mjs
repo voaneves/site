@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -40,6 +39,8 @@ export default defineConfig({
     },
   },
   prefetch: false,
+  // No Markdown content: Shiki would only add CSP-incompatible inline styles (and a build warning).
+  markdown: { syntaxHighlight: false },
   security: {
     csp: {
       algorithm: 'SHA-256',
@@ -72,7 +73,6 @@ export default defineConfig({
     },
   },
   integrations: [
-    mdx(),
     sitemap({
       serialize: (item) => ({
         ...item,

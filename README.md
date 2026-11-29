@@ -60,7 +60,7 @@ Read the bilingual consulting portfolio, project case studies, and service overv
 <a id="stack"></a>
 ### Stack
 
-- [Astro](https://astro.build) 7 (static output, MDX, sitemap with localized alternates)
+- [Astro](https://astro.build) 7 (static output, sitemap with localized alternates)
 - TypeScript
 - [`@voaneves/brand`](https://github.com/voaneves/brand): design tokens, CSS, JS, fonts, icons and logo (vendored as a tarball in `vendor/`)
 - Cloudflare Pages, deployed with Wrangler

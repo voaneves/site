@@ -7,7 +7,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.6",
     "@voaneves/brand": "file:./vendor/voaneves-brand-1.0.0.tgz",
     "astro": "^7.4.13"
@@ -23,10 +22,10 @@
     "e2e": "playwright test"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "oxlint": "^1.95.0",
     "typescript": "^7.0.2",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.169.0"
   }
 }
