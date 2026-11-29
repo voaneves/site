@@ -10,8 +10,23 @@ export function onIdle(cb: () => void): void {
   else addEventListener('load', run, { once: true });
 }
 
+/**
+ * Chromium on Linux (headless and Lighthouse included) dispatches a trusted pointermove at exactly (0,0) with zero
+ * movement once layout settles, with nobody at the mouse: that is not an interaction. A real first move also has zero
+ * movement but lands anywhere else, and a real pointer at the corner keeps streaming, so only this fingerprint is ignored.
+ */
+const isGhostMove = (e: Event): boolean => {
+  const p = e as PointerEvent;
+  return e.type === 'pointermove' && !p.clientX && !p.clientY && !p.movementX && !p.movementY;
+};
+
 export function onFirstPointer(cb: () => void): void {
-  addEventListener('pointermove', () => cb(), { once: true, passive: true });
+  const h = (e: PointerEvent) => {
+    if (isGhostMove(e)) return;
+    removeEventListener('pointermove', h);
+    cb();
+  };
+  addEventListener('pointermove', h, { passive: true });
 }
 
 /** Runs `cb` once, the first time `el` comes within one viewport of the screen (the shared "load when near" trigger). */
@@ -38,13 +53,7 @@ let engageFired = false;
 export let engagedBy = '';
 
 function onUserEngage(e: Event): void {
-  // Chromium on Linux (headless and Lighthouse included) dispatches a trusted pointermove at exactly (0,0) with zero
-  // movement once layout settles, with nobody at the mouse: that is not an interaction. A real first move also has zero
-  // movement but lands anywhere else, and a real pointer at the corner keeps streaming, so only this fingerprint is ignored.
-  if (e.type === 'pointermove') {
-    const p = e as PointerEvent;
-    if (!p.clientX && !p.clientY && !p.movementX && !p.movementY) return;
-  }
+  if (isGhostMove(e)) return;
   engagedBy = e.type;
   fireEngage();
 }

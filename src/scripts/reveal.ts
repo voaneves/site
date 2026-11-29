@@ -1,10 +1,13 @@
 // U4: group the .vn-w words of a [data-enter=mask|lines] block into rendered lines (--l), so lines rise in turn.
 function lines(el: Element): void {
+  // Read every offsetTop first, then write: interleaving them forces one layout per word.
+  const ws = [...el.querySelectorAll<HTMLElement>('.vn-w')];
+  const tops = ws.map((w) => w.offsetTop);
   let top = -1e9;
   let l = -1;
-  el.querySelectorAll<HTMLElement>('.vn-w').forEach((w) => {
-    if (w.offsetTop > top + 4) {
-      top = w.offsetTop;
+  ws.forEach((w, i) => {
+    if (tops[i] > top + 4) {
+      top = tops[i];
       l++;
     }
     w.style.setProperty('--l', String(l));
@@ -40,6 +43,8 @@ export function init(): void {
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
         enterEls.forEach((el) => el.getBoundingClientRect().top < innerHeight && enter(el));
       }
+      // Everything has entered: nothing left for this listener to do.
+      if ([...enterEls].every((el) => el.classList.contains('is-in'))) removeEventListener('scroll', atEnd);
     };
     addEventListener('scroll', atEnd, { passive: true });
     atEnd();

@@ -41,11 +41,30 @@ const applyTheme = (next: string) => {
   }
 };
 
+const saved = (): string | null => {
+  try {
+    return localStorage.getItem('vn-theme');
+  } catch {
+    return null;
+  }
+};
+
+let chosen = false; // a click this session wins over the OS, even when storage is blocked
+
 export function init(): void {
   setMeta(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  // No explicit choice saved: follow the OS when it switches (e.g. automatic dark mode at sunset).
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    const s = saved();
+    if (chosen || s === 'light' || s === 'dark') return;
+    const t = e.matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    setMeta(t);
+  });
   const btn = document.getElementById('vn-theme-toggle');
   btn?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    chosen = true;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
     if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       adoptVt();

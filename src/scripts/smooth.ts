@@ -97,7 +97,7 @@ function on(): void {
 }
 function off(): void {
   stop();
-  removeEventListener('wheel', onWheel, opts);
+  removeEventListener('wheel', onWheel); // removal matches on capture only, and it was added without it
   removeEventListener('scroll', onScroll);
   removeEventListener('keydown', stop);
   removeEventListener('pointerdown', stop);

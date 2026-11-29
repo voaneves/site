@@ -104,3 +104,5 @@ mq.addEventListener('change', () => {
   if (cur) clear(cur);
   document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== S);
 }, { signal: ac.signal });
+
+export {}; // keeps this file a module (it has side effects only)

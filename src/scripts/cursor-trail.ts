@@ -156,6 +156,9 @@ function webgl(canvas: HTMLCanvasElement): Renderer | null {
     all.forEach((x) => (gl.deleteTexture(x.t), gl.deleteFramebuffer(x.f)));
     all = [];
   };
+  // Declared before free(): the early exits below (no half-float target, failed link) call it.
+  const tex = new WeakMap<HTMLImageElement, WebGLTexture>();
+  const texAll: WebGLTexture[] = [];
   const free = () => {
     dropAll();
     texAll.forEach((t) => gl.deleteTexture(t));
@@ -248,8 +251,6 @@ function webgl(canvas: HTMLCanvasElement): Renderer | null {
   const swap = (x: Tgt[]) => x.reverse();
 
   // B2b: one texture per participating image, uploaded lazily (at most one upload per frame)
-  const tex = new WeakMap<HTMLImageElement, WebGLTexture>();
-  const texAll: WebGLTexture[] = [];
   let uploaded = false;
   const texOf = (img: HTMLImageElement): WebGLTexture | null => {
     const have = tex.get(img);
@@ -641,6 +642,9 @@ function off() {
 }
 
 function start() {
+  // A bfcache restore re-runs this: re-read visibility (its listener was off) and re-measure the frame guard.
+  hidden = document.visibilityState === 'hidden';
+  gaps.length = 0;
   const force2d = dbg && location.search.includes('vn-trail=2d');
   let c = makeCanvas();
   r = force2d ? null : webgl(c);
@@ -665,3 +669,7 @@ function start() {
 }
 
 if (mql.matches) start();
+// pagehide tears everything down; a back/forward-cache restore brings the trail back.
+addEventListener('pageshow', (e) => {
+  if (e.persisted && !canvas && mql.matches) start();
+});

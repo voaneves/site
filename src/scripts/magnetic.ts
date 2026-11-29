@@ -5,12 +5,6 @@ const tr = els.map((el) => el.style.transition);
 let ev: PointerEvent | null = null;
 let raf = 0;
 
-export function magnetTarget(el: Element): { x: number; y: number } | null {
-  if (!el.hasAttribute('data-magnetic')) return null;
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-}
-
 els.forEach((el) => {
   el.style.transition = `${getComputedStyle(el).transition}, translate 450ms ease-out`;
 });
@@ -41,3 +35,5 @@ mq.addEventListener('change', () => {
     el.style.transition = tr[i];
   });
 });
+
+export {}; // keeps this file a module (it has side effects only)

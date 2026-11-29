@@ -121,7 +121,7 @@ function init(): void {
     }
   };
   const aim = () => {
-    // the live centre of the [data-magnetic] target, as magnetic.ts magnetTarget() reports it (inlined: importing
+    // the live centre of the [data-magnetic] target, measured here (not imported from magnetic.ts: importing
     // that chunk from here would add a preload map to the entry), so the dot rides the button as it drifts
     const m = mag?.getBoundingClientRect();
     const ox = m ? (m.x + m.width / 2 - lx) * PULL : 0;
@@ -235,3 +235,5 @@ try {
 } catch {
   /* no constructable stylesheets or DOM: stay silent, the native cursor remains */
 }
+
+export {}; // keeps this file a module (it has side effects only)
