@@ -320,8 +320,8 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
           company: 'ALETO',
           period: 'Mar 2026 — Atual',
           location: 'Brasil',
-          logo: '/assets/img/freelance.webp',
-          logoAlt: 'Identidade visual voaneves',
+          logo: '/assets/img/aleto.webp',
+          logoAlt: 'Logo Assembleia Legislativa do Tocantins (ALETO)',
           current: true,
           summary: 'Design e desenvolvimento do design ao deploy: design system, full stack com Laravel, Astro e Vite, arquitetura serverless e GitOps.',
           highlights: [
@@ -899,8 +899,8 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
           company: 'ALETO',
           period: 'Mar 2026 — Present',
           location: 'Brazil',
-          logo: '/assets/img/freelance.webp',
-          logoAlt: 'voaneves brand mark',
+          logo: '/assets/img/aleto.webp',
+          logoAlt: 'Legislative Assembly of Tocantins (ALETO) logo',
           current: true,
           summary: 'Design and development from design to deploy: design system, full stack with Laravel, Astro and Vite, serverless architecture and GitOps.',
           highlights: [
