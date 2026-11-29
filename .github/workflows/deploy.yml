@@ -84,7 +84,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_OUTPUT_FILE_DIRECTORY: ${{ runner.temp }}/wr-cand
         run: |
-          npx --yes wrangler@4.162.0 pages deploy dist --project-name="$PROJECT" --branch=candidato --commit-hash="$GITHUB_SHA"
+          npx wrangler pages deploy dist --project-name="$PROJECT" --branch=candidato --commit-hash="$GITHUB_SHA"
           jq -r 'select(.type=="pages-deploy-detailed") | "url=\(.url)"' "$RUNNER_TEMP"/wr-cand/*.json >> "$GITHUB_OUTPUT"
 
       - name: Smoke no candidato
@@ -99,7 +99,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           msg=$(git log -1 --pretty=%s)
-          npx --yes wrangler@4.162.0 pages deploy dist --project-name="$PROJECT" --branch=main --commit-hash="$GITHUB_SHA" --commit-message="$msg"
+          npx wrangler pages deploy dist --project-name="$PROJECT" --branch=main --commit-hash="$GITHUB_SHA" --commit-message="$msg"
 
       # Testa o alias de produção do próprio projeto Pages (o que acabou de ser promovido).
       # Quando o domínio personalizado estiver ligado ao Pages, defina vars.PROD_CHECK_URL = SITE_URL.

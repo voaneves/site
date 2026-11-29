@@ -12,10 +12,13 @@ permissions:
 jobs:
   contrast:
     name: Contrast gate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: voaneves/dtcg-contrast@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: voaneves/dtcg-contrast@a5bedad5290bfad2d7168fe34cdd15dd071ac03b # v1
         with:
           config: .github/contrast/contrast.config.json
           summary: 'true'
