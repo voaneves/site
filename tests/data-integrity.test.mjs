@@ -242,10 +242,13 @@ test('journey ids, logos and current flags match between locales', () => {
   assert.deepEqual(b.map((i) => [i.id, i.logo, !!i.current]), a.map((i) => [i.id, i.logo, !!i.current]));
 });
 
-test('service numbering, prices and featured flag match between locales', () => {
+test('service numbering, prices, featured and special flags match between locales', () => {
   const a = PORTFOLIO['pt-br'].services.items;
   const b = PORTFOLIO.en.services.items;
-  assert.deepEqual(b.map((s) => [s.n, !!s.featured]), a.map((s) => [s.n, !!s.featured]));
+  assert.deepEqual(
+    b.map((s) => [s.n, !!s.featured, !!s.special]),
+    a.map((s) => [s.n, !!s.featured, !!s.special]),
+  );
 });
 
 test('contact links agree between locales (calendar, mail, CV) and wa.me targets the same number', () => {

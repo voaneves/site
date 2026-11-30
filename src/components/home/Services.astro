@@ -34,8 +34,9 @@ const idle = [eyebrowTag, c.services.ctaLabel.toUpperCase(), c.services.items[0]
     <div class="vn-bento-grid">
       {c.services.items.map((srv, idx) => {
         const waHref = waLink(srv.waMessage);
+        const ctaText = srv.ctaLabel ?? c.services.ctaLabel;
         return (
-          <article class={`vn-service-card vn-svc-${idx + 1}`} data-stagger>
+          <article class={`vn-service-card vn-svc-${idx + 1}${srv.special ? ' vn-service-card--bespoke' : ''}`} data-stagger>
             <div class="vn-service-card__head" data-enter>
               <span class="vn-type-tag vn-muted">{srv.n} · {srv.tag}</span>
               <span class="vn-service-card__price">
@@ -58,10 +59,10 @@ const idle = [eyebrowTag, c.services.ctaLabel.toUpperCase(), c.services.items[0]
                 rel="noopener noreferrer"
                 data-magnetic
                 data-fx="arc"
-                aria-label={`${c.services.ctaLabel}: ${srv.title}`}
+                aria-label={`${ctaText}: ${srv.title}`}
               >
                 <Icon name="whatsapp" size={16} />
-                <span>{c.services.ctaLabel}</span>
+                <span>{ctaText}</span>
                 <svg class="vn-arc" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14" pathLength="100" /></svg>
               </a>
             </div>

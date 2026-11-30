@@ -37,9 +37,12 @@
       grid-template-columns: 1fr;
     }
 
-    .vn-bento-grid .vn-service-card,
-    .vn-bento-grid .vn-service-card:nth-child(n + 7) {
+    .vn-bento-grid .vn-service-card {
       grid-column: span 3;
+    }
+
+    .vn-bento-grid .vn-service-card:nth-child(n + 7) {
+      grid-column: 1 / -1;
     }
   }
 
