@@ -82,7 +82,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           WRANGLER_OUTPUT_FILE_DIRECTORY: ${{ runner.temp }}/wr
         run: |
-          npx --yes wrangler@4.169.0 pages deploy dist --project-name="$PROJECT" --branch="pr-$PR_NUMBER" --commit-hash="$HEAD_SHA"
+          npx --yes wrangler@4.170.0 pages deploy dist --project-name="$PROJECT" --branch="pr-$PR_NUMBER" --commit-hash="$HEAD_SHA"
           jq -r 'select(.type=="pages-deploy-detailed") | "url=\(.url)\nalias=\(.alias)"' "$RUNNER_TEMP"/wr/*.json >> "$GITHUB_OUTPUT"
 
       - name: Comentar URL da prévia no PR
