@@ -55,7 +55,8 @@ jobs:
         continue-on-error: true
         run: |
           status=0
-          npm outdated || status=1
+          # Same 3-day cooldown as dependabot.yml: a release it is still holding back is not drift.
+          npm outdated --min-release-age=3 || status=1
           npm audit --audit-level=low || status=1
           if sig_out="$(npm audit signatures 2>&1)"; then
             printf '%s\n' "$sig_out"
