@@ -32,5 +32,6 @@
     "miniflare": {
       "ws": "^8.23.1"
     }
-  }
+  },
+  "packageManager": "npm@12.2.3"
 }

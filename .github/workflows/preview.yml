@@ -27,6 +27,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      - run: npm install -g npm@12.2.3
+
       - run: npm ci --ignore-scripts
       - run: npm run build
         env:
@@ -112,6 +114,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+
+      - run: npm install -g npm@12.2.3
 
       - run: npm ci --ignore-scripts
       - name: Lighthouse na prévia
