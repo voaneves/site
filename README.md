@@ -77,7 +77,7 @@ Read the bilingual consulting portfolio, project case studies, and service overv
 <a id="getting-started"></a>
 ## Getting started
 
-Requires Node.js 24 or newer (see `.nvmrc`).
+Requires Node.js 24 or newer (see `.nvmrc`). CI installs with npm 12 (`packageManager` in `package.json`).
 
 ```bash
 npm install
