@@ -27,5 +27,10 @@
     "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
     "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "^8.23.1"
+    }
   }
 }
