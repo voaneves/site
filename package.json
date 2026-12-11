@@ -24,9 +24,9 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "typescript": "^7.0.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
   },
   "overrides": {
     "miniflare": {
