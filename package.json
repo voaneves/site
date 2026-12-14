@@ -7,9 +7,9 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@voaneves/brand": "file:./vendor/voaneves-brand-1.0.0.tgz",
-    "astro": "^7.4.14"
+    "astro": "^7.5.1"
   },
   "scripts": {
     "dev": "astro dev",
@@ -23,10 +23,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
-    "oxlint": "^1.96.0",
+    "@playwright/test": "^1.66.0",
+    "oxlint": "^1.97.0",
     "typescript": "^7.0.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "miniflare": {
