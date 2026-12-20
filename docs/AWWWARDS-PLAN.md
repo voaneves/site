@@ -4346,3 +4346,5 @@ Round 11 held at 7.80 from both critics (Design 8, Usability 8, Creativity 7, Co
 | Finding | Change |
 |---|---|
 | d-90-a: the curtain shows the page half swapped (PT menu, EN body) | Part fixed. The push now wipes down from the top, where the held bar and name already show the new page, so no old strip sits above new chrome; the old page sinks under it. A mid-wipe frame still shows two pages, which is what a wipe is: a solid curtain that covers before it reveals would add a blank frame, so that part is declined. `sections/transitions.css` |
+| d-06: card 04's title is cut by card 05 mid-overlap | Fixed. A covered card's body (title, text, list, button) fades out on the next card's view timeline, so the overlap never slices a glyph; the head row (number, tag, price) stays in the visible strip. Focus inside a covered card cancels the fade, and the last card is excluded. `sections/services.css` |
+| d-02/d-03: the carousels need a scroll hint | Already there: the drag/arrow label, an 01/09 counter, a progress bar and the next card peeking at the edge. No change. |
