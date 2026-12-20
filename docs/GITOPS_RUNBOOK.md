@@ -54,6 +54,7 @@ Cada argumento é um run (soma as tentativas por spec; média entre runs). Commi
 
 - Projeto Pages (`wrangler.jsonc`): `name: "voaneves"`, `pages_build_output_dir: "./dist"`, `compatibility_date: "2026-11-01"`.
 - Cabeçalhos e redirecionamentos versionados exclusivamente em `public/_headers` e `public/_redirects`.
+- `Speculation-Rules` próprio (`public/speculation-rules.json`, prefetch ao passar o mouse): a Cloudflare não sobrescreve esse cabeçalho da origem, então o Speed Brain (`/cdn-cgi/speculation`, que dá 503 quando o HTML não está no cache da borda) fica desligado. Toda origem nova em `_redirects` entra também como exclusão no JSON; o teste `tests/dist-site.test.mjs` confere.
 - Configurações esperadas da zona auditadas semanalmente em `ops/cloudflare-expected.json` (`Rocket Loader` off, `Email Obfuscation` off, `SSL Full Strict`, `Early Hints` on, `HTTP/3` on).
 - Kill-switch do service worker legado mantido em `public/worker.min.js` (`Cache-Control: no-cache`).
 
