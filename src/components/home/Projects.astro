@@ -55,6 +55,7 @@ const trace = (value: string, i: number) => {
           class="vn-work-row vn-project-row"
           href={`${projectBase}/${proj.slug}/`}
           data-cursor-label={`${L.cta} →`}
+          data-cursor
         >
           <div class="vn-project-row__left" data-enter={idx % 2 ? 'right' : 'left'}>
             <span class="vn-type-price vn-project-row__idx">{proj.index}</span>

@@ -58,10 +58,13 @@
 @media (hover: hover) {
   .vn-work-row:is(:focus-visible, :has(.vn-project-row__media:hover)) .vn-project-cover { clip-path: inset(0 0 0 100%); }
   .vn-work-row:is(:focus-visible, :has(.vn-project-row__media:hover)) .vn-project-row__media::after { translate: 2px 0; }
+  /* Anywhere on the row, the noise left of the step is filtered down to its floor and takes the step's red: signal, not noise. */
+  .vn-work-row:hover .vn-project-cover__trace use { scale: 1 .1; color: light-dark(var(--vn-ref-red-450), var(--vn-ref-red-800)); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .vn-project-cover { clip-path: inset(0); transition: clip-path .75s cubic-bezier(.65, 0, .35, 1); }
   .vn-project-row__media::after { transition: translate .75s cubic-bezier(.65, 0, .35, 1); }
+  .vn-project-cover__trace use { transition: scale .6s var(--vn-ease-out), color .6s; }
 }
 
 /* Numbers: pointer spotlight layer of the impact cards (--mx/--my are written by hover-fx.ts). Only under the
