@@ -225,6 +225,15 @@
     filter: var(--hero-img-filter);
   }
 
+  /* The keyboard path to the colour brush (hero-fx.ts paints only under a pointer or a finger): while focus is inside
+     the hero, the whole portrait turns to colour. */
+  .vn-hero:has(:focus-visible) .vn-hero-portrait__img { filter: none; }
+  /* The hint asks for what focus already did. */
+  .vn-hero:has(:focus-visible) .vn-hero-portrait__hint { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vn-hero-portrait__img { transition: filter .6s var(--vn-ease-out); }
+  }
+
   .vn-hero-portrait__canvas {
     position: absolute;
     inset: 0;
