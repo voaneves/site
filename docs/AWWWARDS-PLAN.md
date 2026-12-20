@@ -4309,3 +4309,17 @@ The contact band's height reserve subtracts its own padding, and the `--ci` seed
 Left open: one shift of 0.0022 at 412 px on `/en/` only, where the real font leaves a one-word last line that the fallback fits on the line above (same on production; `text-wrap: pretty` does not change it). Also open: the page length (16.7k px on desktop), the chip count on the phone, the CTA hover fill, the hero pill against the photo grid, and the flat project thumbnails.
 
 Budget: the case pages' inline CSS is 14335 of 14336 B gz.
+
+### Ninth round (2026-12, jury round 10)
+
+Two blind critics on round 9 (mean 7.575) again put Creativity lowest (7 and 6.5): no signature moment, and project thumbnails that read as generic mockups.
+
+| Finding | Change |
+|---|---|
+| Project thumbnails read as generic mockups | Each home row leads with a type cover: the case's first metric in display type, inverted to the section's ink, with its label in mono. On hover or keyboard focus (hover-capable devices) the cover wipes right over 0.75 s and a red edge rides its front, uncovering the screenshot; with reduced motion the swap is instant. The metric chip in the row text is gone; the case pages keep theirs. The cursor trail warps a shot only once its cover has fully cleared. `components/home/Projects.astro`, `sections/projects-cover.css`, `sections/projects.css`, `late/hover.css`, `scripts/cursor-trail.ts` |
+| No signature moment; the Y coordinate system is decorative | The rail becomes a section index: under its "Y 0412" readout, the name of the section under the top of the screen flips in on the same view timelines as the counter ("Scroll →" stays for the hero). Each section stamp's hairline carries a red signal across its length as the head scrolls in, then drains right into its "Y 0400"; it is scroll-scrubbed, from 48em, motion allowed. `layouts/Base.astro`, `late/rail.css` |
+| The audit reported no WebGL and no cursor follower | Both existed under other names. The trail adds `gl-on` to `<html>` once its WebGL context is live, and the cursor root carries `id="cursor"` and `is-ready`, the common hooks audit tools read. `scripts/cursor-trail.ts`, `scripts/cursor.ts` |
+
+The cover is `aria-hidden`; the link still announces the metric through a visually hidden `metricBadge`, as the chip did. On touch screens and without JS the cover stays: there it is the thumbnail, and the screenshot opens on the case page. The trail drops `gl-on` when its WebGL context is lost.
+
+Budget: the new rules live in the idle-adopted late sheet, so they cost lazy JS, not inline CSS. The lazy total goes from 24832 to 25344 B gz (now 25056), and the late chunk from 3072 to 3328 B gz (now about 3.2k).

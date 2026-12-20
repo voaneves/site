@@ -346,6 +346,7 @@ function webgl(canvas: HTMLCanvasElement): Renderer | null {
 
   const onLost = (e: Event) => {
     e.preventDefault();
+    document.documentElement.classList.remove('gl-on');
     off();
   };
   canvas.addEventListener('webglcontextlost', onLost);
