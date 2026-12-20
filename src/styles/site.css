@@ -103,10 +103,12 @@
   src: local("Arial"), local("ArialMT"), local("Liberation Sans");
   font-style: normal;
   font-weight: 400 500;
-  ascent-override: 95.6%;
-  descent-override: 25.2%;
+  /* size-adjust measured on the site's own 400-weight prose (pt-br 102.7%, en 103.2%; hero sub 103.1%):
+     at 102.2% the hero sub fit one line fewer before Schibsted landed and shifted the hero on cold loads. */
+  ascent-override: 94.8%;
+  descent-override: 25.0%;
   line-gap-override: 0%;
-  size-adjust: 102.2%;
+  size-adjust: 103.1%;
 }
 
 @font-face {
@@ -133,13 +135,14 @@
 
 @font-face {
   font-family: "JetBrains Mono Fallback";
+  /* Courier New is 0.016% wider than JetBrains Mono: enough to wrap the 360px hero pill before the font lands. */
   src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
   font-style: normal;
   font-weight: 400 500;
   ascent-override: 102.0%;
   descent-override: 30.0%;
   line-gap-override: 0%;
-  size-adjust: 100.0%;
+  size-adjust: 99.95%;
 }
 
 @font-face {
@@ -150,7 +153,7 @@
   ascent-override: 102.0%;
   descent-override: 30.0%;
   line-gap-override: 0%;
-  size-adjust: 100.0%;
+  size-adjust: 99.95%;
 }
 
 @font-face {

@@ -63,7 +63,7 @@ test.describe('journey pinned', () => {
     await ready(page);
     const g = await at(page, 0);
     // the content column's left edge, read from the pin's own container: the head's container is scaled by the u-drift exit
-      const lead = await page.locator('.vn-journey-progress').evaluate((e) => e.getBoundingClientRect().left);
+      const lead = await page.locator('#jornada .vn-journey-progress').evaluate((e) => e.getBoundingClientRect().left);
     let xs = await cardsX(page);
     expect(Math.abs(xs[0][0] - lead)).toBeLessThanOrEqual(2);
     expect(xs.at(-1)![1]).toBeGreaterThan(g.vw);
@@ -82,7 +82,7 @@ test.describe('journey pinned', () => {
   test('counter and bar follow the scroll', async ({ page }) => {
     await ready(page);
     const count = page.locator('[data-journey-count]');
-    const bar = () => page.locator('[data-journey-bar]').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+    const bar = () => page.locator('#jornada [data-journey-bar]').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
     await at(page, 0);
     await expect(count).toHaveText(/^01 \/ 09$/);
     expect(await bar()).toBeCloseTo(1 / 9, 1);

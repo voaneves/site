@@ -78,7 +78,7 @@
     --hero-edge: rgba(10, 10, 10, 0.14);
     --hero-grid: rgba(10, 10, 10, 0.05);
     --hero-pill: rgba(253, 251, 246, 0.92);
-    --hero-panel: rgba(253, 251, 246, 0.92);
+    --hero-panel: rgb(253 251 246);
     --hero-accent: var(--vn-ref-red-800);
     --hero-btn-fg: var(--vn-ref-ink-950);
     --hero-mat: #fff;
@@ -114,7 +114,7 @@
       --hero-edge: rgba(244, 234, 212, 0.22);
       --hero-grid: rgba(244, 234, 212, 0.04);
       --hero-pill: var(--vn-ref-ink-900);
-      --hero-panel: rgba(20, 20, 20, 0.92);
+      --hero-panel: rgb(20 20 20);
       --hero-accent: var(--vn-ref-red-400);
       --hero-btn-fg: var(--vn-cream);
       --hero-mat: var(--vn-ref-ink-900);

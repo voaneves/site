@@ -43,3 +43,10 @@
   font-size: var(--vn-type-h3-size);
   line-height: var(--vn-type-h3-line-height);
 }
+
+/* Contrast checkers need a solid ground under every text (axe left 37 nodes "needs review"):
+   - the contact's bottom padding is --vn-space-9, not the section clamp, so its seed subtracts that;
+     a short seed let the last line spill into the footer while the section was still deferred;
+   - the badge monogram sits on a disc of the badge's own ink, not on the spinning ring. */
+#contato { contain-intrinsic-block-size: auto calc(var(--ci) - clamp(var(--vn-layout-pad-y-min), 10vw, var(--vn-layout-pad-y-max)) - var(--vn-space-9)); }
+.vn-hero-badge__center { padding: 0 4px; border-radius: 6px; background: var(--vn-ref-ink-925); }

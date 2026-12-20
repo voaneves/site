@@ -242,6 +242,7 @@ export function fine(
     if (live && over) {
       const txt = `X ${pad(px - H.left)} · Y ${pad(py - H.top)} · ${tail}`;
       if (live.textContent !== txt) live.textContent = txt;
+      if (hud && !hud.hasAttribute('data-live')) hud.setAttribute('data-live', '');
     }
 
     if (busy) {
