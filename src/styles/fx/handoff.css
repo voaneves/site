@@ -14,7 +14,7 @@
     #quem-sou::before, #expertise::before, #perguntas::before { animation-timing-function: cubic-bezier(.25, 1, .5, 1); animation-fill-mode: backwards; }
     .vn-arch { animation-name: u-arch; animation-timing-function: cubic-bezier(.25, 1, .5, 1); animation-fill-mode: backwards; animation-timeline: --h; animation-range: entry 0% entry 90%; }
     #numeros:focus-within .vn-arch { animation: none; } /* the deep dome covers the head: release it for a focused control (WCAG 2.4.11) */
-    #jornada { animation-name: u-shut; }
+    #jornada { animation-name: u-shut; animation-range: entry 0% entry 35%; } /* open before the panel reaches mid-screen: a half-shut ground read as an inset box */
     #servicos { animation-name: u-hor; animation-range: entry 0% entry 80%; }
     #contato { animation-name: u-lamp; transition: none; } /* a transition would outrank the scrubbed animation */
     :is(#jornada, #servicos, #contato):focus-within { animation: none; }
