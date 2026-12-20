@@ -47,7 +47,7 @@
 /* Project shots rest in ink (projects.css); reading a row sends the red signal line across and leaves the colour. */
 @media (hover: hover) {
   .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::before { clip-path: inset(0 0 0 100%); }
-  .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::after { translate: 0 0; }
+  .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::after { translate: 2px 0; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .vn-project-row__media::before { transition: clip-path .75s cubic-bezier(.65, 0, .35, 1); }

@@ -10,6 +10,13 @@
     margin-block-end: var(--vn-space-3);
   }
 
+  /* Section heads carry the hero HUD: a hairline runs to the section's Y stamp, in the readout's format. */
+  [data-section] { counter-increment: vn-y; }
+  @media (min-width: 48em) {
+    :not(#contato)[data-section] .vn-eyebrow { display: flex; white-space: pre; }
+    :not(#contato)[data-section] .vn-eyebrow::after { content: "Y " counter(vn-y, decimal-leading-zero) "00" / ""; flex: 1; margin-inline-start: 2em; text-align: end; background: linear-gradient(var(--vn-line), var(--vn-line)) 0 50% / calc(100% - 8ch) 1px no-repeat; }
+  }
+
   /* Chapters: alternating ink / creme grounds with a clip-path wedge divider. */
   .vn-chapter--ink,
   .vn-chapter--creme {

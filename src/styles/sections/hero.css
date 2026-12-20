@@ -105,6 +105,7 @@
     font-style: italic;
     font-weight: 900;
     font-variation-settings: "opsz" 144, "WONK" 1;
+    padding-inline-start: 0.06em; /* the italic N's swash leans past the gutter: give it its own room */
   }
 
   .vn-hero__dot {
