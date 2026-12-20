@@ -11,7 +11,7 @@
     --hero-edge: rgba(244, 234, 212, 0.22);
     --hero-grid: rgba(244, 234, 212, 0.04);
     --hero-pill: var(--vn-ref-ink-900);
-    --hero-panel: rgba(20, 20, 20, 0.92);
+    --hero-panel: rgb(20 20 20);
     --hero-accent: var(--vn-ref-red-400);
     --hero-btn-fg: var(--vn-cream);
     --hero-mat: var(--vn-ref-ink-900);
@@ -146,7 +146,7 @@
     margin-block-end: 0;
   }
 
-  /* zrk-style readout: live X/Y only where a fine pointer and motion are available (and JS runs). */
+  /* zrk-style readout: Palmas at rest; live X/Y once a fine pointer has moved over the hero (motion allowed). */
   .vn-hero__hud {
     font-family: var(--vn-font-mono);
     font-size: 0.75rem;
@@ -168,11 +168,11 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html.js .vn-hero__hud-live {
+    [data-live] > .vn-hero__hud-live {
       display: inline;
     }
 
-    html.js .vn-hero__hud-static {
+    [data-live] > .vn-hero__hud-static {
       display: none;
     }
   }

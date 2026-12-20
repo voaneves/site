@@ -4290,3 +4290,22 @@ Two blind critics (mean 7.8: Design 8, Usability 8, Creativity 7, Content 8) ran
 Budget: the note and lead-card rules live in the home-only `sections/journey-reserve.css` (unlayered, see R2). `journey.css` is global, and the case pages' inline CSS is 14325 of 14336 B gz.
 
 Tried and reverted: `html:not(:focus-within) { scroll-behavior: auto }` in `late/hover.css`. It made screenshots land on time, but it applied to the whole page and made the contrast and drawer-link e2e flaky. The jury's screenshot script now scrolls with `behavior: 'instant'` instead, so the brand's smooth scroll stays.
+
+### Eighth round (2026-12, jury round 9)
+
+Two blind critics (mean 7.475: Design 7.75, Usability 7.5, Creativity 6.75, Content 7.75) ranked the items below; the overlaps are merged here.
+
+| Finding | Change |
+|---|---|
+| The hero readout shows `X 0000 · Y 0000` at rest | It reads "Palmas, TO" until a fine pointer moves over the hero, then the live X/Y. `hero-fx.ts` sets `data-live` on the readout; touch, reduced motion and no-JS keep the place name. `components/home/Hero.astro`, `sections/hero.css`, `scripts/hero-fx.ts` |
+| The awards strip gives no sense of position | It gets the same progress bar as Jornada, under the track. `journey.ts` looks up the bar inside each carousel's own section, so the two never cross. `components/home/About.astro` |
+| Prev/next arrows render as font glyphs, uneven across systems | Inline SVG arrows (`aria-hidden`), same 48 px buttons. `components/home/About.astro`, `components/home/Journey.astro` |
+| Contrast pairs for review on translucent and gradient grounds | The hero panel is opaque (`rgb(253 251 246)` light, `rgb(20 20 20)` dark); card 7's radial glow is an inset box-shadow, so its text sits on a flat ground; the badge's centre mark sits on an ink disc. axe lists no violations; what stays "needs review" is text inside SVG, the Jornada cards clipped by the pin and the dark-scheme ember glow behind the numbers (`sections/themes.css`, from an earlier change). `sections/themes.css`, `sections/services.css`, `sections/journey-reserve.css` |
+| Layout shift on cold loads (0.0081 at 1440 px, 0.0127 at 360 px pt-br, also on production) | The fallback faces now match the real fonts' widths: Schibsted Grotesk's fallback was too narrow (the hero sub fit one line fewer) and goes to `size-adjust: 103.1%`; Courier New is 0.016% wider than JetBrains Mono (the 360 px status pill wrapped) and goes to 99.95%. Measured: 0 at 1280, 1366, 1440, 1920, 360 and 390 px, pt-br and en. `styles/site.css` |
+| `settledMs` around 3.4 s on the phone | Tool floor: the jury script waits a fixed 1.6 s (desktop) or 1.8 s (phone) after load, and the phone load ends with the hero's display font, which is fetched early on purpose for LCP. No change. |
+
+The contact band's height reserve subtracts its own padding, and the `--ci` seeds are re-measured (`sections/journey-reserve.css`, `sections/render-cost.css`).
+
+Left open: one shift of 0.0022 at 412 px on `/en/` only, where the real font leaves a one-word last line that the fallback fits on the line above (same on production; `text-wrap: pretty` does not change it). Also open: the page length (16.7k px on desktop), the chip count on the phone, the CTA hover fill, the hero pill against the photo grid, and the flat project thumbnails.
+
+Budget: the case pages' inline CSS is 14335 of 14336 B gz.

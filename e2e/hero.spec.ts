@@ -43,9 +43,11 @@ for (const route of ROUTES) {
 test('HUD shows live X/Y from the pointer on a fine pointer', async ({ page }) => {
   await page.goto('/');
   const live = page.locator('[data-vn-hud-live]');
-  await expect(live).toBeVisible();
-  await expect(live).toHaveText(/^X \d{4} · Y \d{4} · 2026$/);
+  // At rest the line is Palmas, not a zeroed readout; the first pointer move swaps in live X/Y.
+  await expect(live).toBeHidden();
+  await expect(page.locator('.vn-hero__hud-static')).toBeVisible();
   await page.mouse.move(420, 300);
+  await expect(live).toBeVisible();
   await expect(live).toHaveText(/^X 0420 · Y 0\d{3} · 2026$/);
   const yBefore = await live.textContent();
   await page.mouse.move(700, 450);

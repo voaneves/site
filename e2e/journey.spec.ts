@@ -98,7 +98,7 @@ test.describe('journey gallery', () => {
         && !el.classList.contains('is-dragging');
     }), { timeout: 4000 }).toBe(true);
     await expect(page.locator('[data-journey-count]')).not.toHaveText(/^01 \//);
-    const frac = await page.locator('[data-journey-bar]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+    const frac = await page.locator('#jornada [data-journey-bar]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
     expect(frac).toBeGreaterThan(0.2);
   });
 
