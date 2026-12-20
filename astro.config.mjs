@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { routeAlternates } from './src/i18n/routes.mjs';
 import cssPurge from './scripts/lib/css-purge.mjs';
+import cspPrune from './scripts/lib/csp-prune.mjs';
 
 // Astro does not hash `is:inline` scripts. The theme/js head script in Base.astro must run before
 // first paint, so hash it here from the same text Astro emits (verbatim, LF line endings).
@@ -73,6 +74,8 @@ export default defineConfig({
     },
   },
   integrations: [
+    // Keeps in each page's CSP only the hashes of its own inline code (scripts/lib/csp-prune.mjs).
+    cspPrune(),
     sitemap({
       serialize: (item) => ({
         ...item,

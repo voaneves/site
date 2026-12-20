@@ -46,7 +46,7 @@ const idle = c.expertise.pillars.slice(0, 3).map((p) => p.title.split(/[ ,&]/)[0
       <div class={`vn-marquee vn-marquee--${idx % 2 === 1 ? 'rev' : 'fwd'}`}>
         <div class="vn-marquee__track">
           {[...track, ...track].map((item, jdx) => (
-            <span class={`vn-marquee__item ${(idx + jdx) % 2 === 1 ? 'vn-marquee__item--accent' : ''}`}>
+            <span>
               {item}
             </span>
           ))}

@@ -25,4 +25,8 @@
 }
 /* The arrow in red, the shade picked for the swapped ground: the bright red on ink, the deep red on cream. */
 .vn-project-cover__to { color: light-dark(var(--vn-ref-red-450), var(--vn-ref-red-800)); }
+/* The metric trace between caption and figure: hairline noise in the cover's ink, the clean step in the arrow's red. */
+.vn-project-cover__trace { flex: 1 1 0; width: 100%; min-height: 0; margin-block: 2cqi; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linejoin: round; }
+.vn-project-cover__trace * { vector-effect: non-scaling-stroke; }
+.vn-project-cover__trace path.vn-project-cover__to { stroke: currentColor; stroke-width: 2.5px; }
 @container (max-width: 15rem) { .vn-project-cover__cap { display: none; } }

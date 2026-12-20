@@ -21,6 +21,20 @@ const splitTail = (s: string): [string, string] => {
 const [titlePre, titleEm] = splitTail(c.projects.title);
 const projectBase = locale === 'en' ? '/en/projects' : '/projetos';
 const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
+// Each cover draws its metric as a trace: noise at the "before" level, then one clean step up to the "after" level, the
+// site's "signal, not noise" made literal. One seeded noise strip (40 steps of 4 units, y within ±8) is shared as
+// #vn-noise; each tile reads it from its own offset, and its red step starts where that tile's noise ends. The step
+// height is the relative gain of an "a → b" metric (0 → 1 is the full height), a fixed full step for single figures.
+let seed = 7;
+const ys = [0];
+for (let k = 0; k < 40; k++) { seed = (seed * 16807) % 2147483647; ys.push(Math.max(-8, Math.min(8, Math.round((seed / 2147483647 - .5) * 14 - ys[k] * .4)))); }
+const noise = 'M0 0' + ys.slice(1).map((y, k) => `l4 ${y - ys[k]}`).join('');
+const trace = (value: string, i: number) => {
+  const [a, b] = value.split(' → ').map((v) => parseFloat(v.replace(',', '.')));
+  const yb = b > 0 ? Math.round(30 - 20 * Math.max(0, a) / b) : 30;
+  const k = (i * 3) % 10;
+  return { x: -4 * k, yb, y0: yb + ys[30 + k] };
+};
 ---
 
 <section data-section="05" id="projetos" class="vn-section vn-site-anchor-target" data-cursor-zone="view" data-cursor-idle={locale === 'en' ? 'CASES|WORK' : 'CASES|PROJETOS'}>
@@ -32,6 +46,7 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
       <p class="vn-type-body vn-muted vn-measure vn-sec-sub" data-enter="lines">{c.projects.subtitle}</p>
     </div>
 
+    <svg width="0" height="0" class="vn-sr-only" aria-hidden="true"><path id="vn-noise" d={noise} vector-effect="non-scaling-stroke" /></svg>
     <div class="vn-projects-list">
       {c.projects.items.map((proj, idx) => (
         <a
@@ -54,6 +69,9 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
               />
               <span class="vn-project-cover" aria-hidden="true">
                 <span class="vn-type-micro vn-project-cover__cap">{proj.heroMetrics[0].label}</span>
+                {(() => { const t = trace(proj.heroMetrics[0].value, idx); return (
+                  <svg class="vn-project-cover__trace" viewBox="0 0 200 40" preserveAspectRatio="none"><svg width="120"><use href="#vn-noise" x={t.x} y={t.yb} /></svg><path class="vn-project-cover__to" d={`M120 ${t.y0}V10H200`} /></svg>
+                ); })()}
                 <span class="vn-project-cover__fig">{proj.heroMetrics[0].value.split(' → ').map((v, i) => <>{i > 0 && <span class="vn-project-cover__to"> → </span>}{v}</>)}</span>
               </span>
               <span class="vn-sr-only">{proj.metricBadge}</span>
