@@ -40,13 +40,43 @@
     .vn-rail__line i { display: block; width: 100%; height: 100%; background: #fff; transform-origin: 50% 0; animation-name: vn-rail-l; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); }
     /* both labels run vertical so the rail is one 11px column: a horizontal "Y 0176" was ~60px wide and touched content at 64px */
     .vn-rail__n, .vn-rail__cue { writing-mode: vertical-rl; }
-    .vn-rail__cue { text-transform: uppercase; }
-    .vn-rail__cue::after { content: "Scroll →"; } /* generated text (axe cannot model the blend colour); vertical-rl turns the arrow to point down */
+    /* The cue is the section index: "Scroll →" over the hero, then each section's name (Base.astro), held while its
+       top is past the top of the screen and flipped up as the next one takes over, on the same timelines as the counter. */
+    .vn-rail__cue { display: grid; overflow: hidden; text-transform: uppercase; }
+    .vn-rail__cue b { grid-area: 1 / 1; font: inherit; opacity: 0; animation-name: vn-rs; animation-timing-function: linear; animation-range-start: exit-crossing 0%; animation-range-end: exit-crossing 100%; }
+    .vn-rail__cue b:first-child { animation-name: vn-rs0; animation-timeline: --y0; }
+    .vn-rail__cue b:first-child::after { content: "Scroll →"; } /* generated text (axe cannot model the blend colour); vertical-rl turns the arrow to point down */
+    .vn-rail__cue b:nth-child(2) { animation-timeline: --y1; }
+    .vn-rail__cue b:nth-child(3) { animation-timeline: --y2; }
+    .vn-rail__cue b:nth-child(4) { animation-timeline: --y3; }
+    .vn-rail__cue b:nth-child(5) { animation-timeline: --y4; }
+    .vn-rail__cue b:nth-child(6) { animation-timeline: --y5; }
+    .vn-rail__cue b:nth-child(7) { animation-timeline: --y6; }
+    .vn-rail__cue b:nth-child(8) { animation-timeline: --y7; }
+    .vn-rail__cue b:nth-child(9) { animation-timeline: --y8; }
+    @keyframes vn-rs { 0% { opacity: 0; translate: 0 100%; } 3%, 97% { opacity: 1; translate: none; } 100% { opacity: 0; translate: 0 -100%; } }
+    @keyframes vn-rs0 { 0%, 90% { opacity: 1; } 100% { opacity: 0; translate: 0 -100%; } }
     /* C3: while Jornada is pinned (journey.ts sets .vn-jpin) the section has its own counter and bar; slide out, then hide */
     .vn-rail { transition: translate .3s var(--vn-ease-out), visibility 0s; }
     html.vn-jpin .vn-rail { translate: -40px -50%; visibility: hidden; transition: translate .3s var(--vn-ease-out), visibility 0s .3s; }
     @keyframes vn-rail-l { from { scale: 1 0; } }
     /* the rail leaves before its middle reaches the red contact band (difference blending would turn it cyan) */
     @keyframes vn-rail-o { 0%, 82% { opacity: 1; } 89%, 100% { opacity: 0; } }
+  }
+}
+/* C8: each section stamp's hairline carries a red signal into its "Y 0400" as the head scrolls in (from 48em, the
+   stamp's own breakpoint in motion.css): the red runs the line's length, then drains right into the stamp. */
+@media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :not(#contato)[data-section] .vn-eyebrow { view-timeline: --e block; }
+    :not(#contato)[data-section] .vn-eyebrow::after {
+      background: linear-gradient(var(--vn-signal), var(--vn-signal)) 0 50% / 0 2px no-repeat, linear-gradient(var(--vn-line), var(--vn-line)) 0 50% / calc(100% - 8ch) 1px no-repeat;
+      animation-name: vn-sig; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --e;
+      animation-range-start: entry 100%; animation-range-end: cover 80%;
+    }
+    @keyframes vn-sig {
+      55% { background-size: calc(100% - 8ch) 2px, calc(100% - 8ch) 1px; background-position: 0 50%, 0 50%; }
+      100% { background-size: 0 2px, calc(100% - 8ch) 1px; background-position: calc(100% - 8ch) 50%, 0 50%; }
+    }
   }
 }

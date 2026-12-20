@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/ui';
 import { PORTFOLIO } from '../../data/portfolio';
 import Words from '../Words.astro';
 import { caseImageSrcset } from '../../data/case-image';
+import '../../styles/sections/projects-cover.css';
 
 export interface Props {
   locale: Locale;
@@ -51,6 +52,10 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
                 loading="lazy"
                 decoding="async"
               />
+              <span class="vn-project-cover">
+                <span class="vn-type-micro vn-project-cover__cap">{proj.heroMetrics[0].label}</span>
+                <span class="vn-project-cover__fig">{proj.heroMetrics[0].value.split(' → ').map((v, i) => <>{i > 0 && <span class="vn-project-cover__to"> → </span>}{v}</>)}</span>
+              </span>
             </div>
             <div class="vn-project-row__text">
               <span class="vn-type-micro vn-muted">{proj.category} · {proj.year}</span>
@@ -60,7 +65,6 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
           </div>
 
           <div class="vn-project-row__right" data-enter>
-            <span class="vn-chip vn-project-row__metric">{proj.metricBadge}</span>
             <span class="vn-type-label vn-project-row__cta">{L.cta} →</span>
           </div>
         </a>
