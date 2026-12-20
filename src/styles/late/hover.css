@@ -44,12 +44,8 @@
   html .vn-work-row.vn-project-row:is(:hover, :focus-visible) .vn-project-row__media img { transform: scale(1.06); }
 }
 
-/* Project shots rest in ink; reading a row sends a red signal line across and leaves the colour behind it.
-   Pointer devices only: phones keep the colour and skip the blend layer. */
+/* Project shots rest in ink (projects.css); reading a row sends the red signal line across and leaves the colour. */
 @media (hover: hover) {
-  .vn-project-row__media::before, .vn-project-row__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .vn-project-row__media::before { background: #777; mix-blend-mode: saturation; clip-path: inset(0 0 0 0); }
-  .vn-project-row__media::after { border-inline-end: 2px solid var(--vn-signal); translate: -100% 0; }
   .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::before { clip-path: inset(0 0 0 100%); }
   .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::after { translate: 0 0; }
 }

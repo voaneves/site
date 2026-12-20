@@ -98,7 +98,7 @@ export interface PortfolioContent {
     ctaPrimary: string;
     ctaSecondary: string;
     ctaCv: string;
-    chips: Array<{ label: string; depth: number; pos: 'tl' | 'tr' | 'bl' | 'br' }>;
+    chips: Array<{ label: string; depth: number; pos: 'tl' | 'br' }>;
     bgMarquee: string[];
   };
   about: {
@@ -228,9 +228,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       ctaCv: 'Baixar CV (PDF)',
       chips: [
         { label: 'ENGENHEIRO · UNICAMP', depth: 18, pos: 'tl' },
-        { label: '4× 1º LUGAR · BOOTCAMPS', depth: -16, pos: 'tr' },
-        { label: 'FULL STACK · ALETO', depth: 14, pos: 'bl' },
-        { label: 'DATA · IA · WEB', depth: -20, pos: 'br' },
+        { label: '4× 1º LUGAR · BOOTCAMPS', depth: -20, pos: 'br' },
       ],
       bgMarquee: ['FULL STACK', 'LARAVEL & GITOPS', 'DATA SCIENCE', 'POWER BI & QLIK', 'ASTRO & CLOUDFLARE'],
     },
@@ -799,9 +797,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       ctaCv: 'Download CV (PDF)',
       chips: [
         { label: 'ENGINEER · UNICAMP', depth: 18, pos: 'tl' },
-        { label: '4× #1 · BOOTCAMPS', depth: -16, pos: 'tr' },
-        { label: 'FULL STACK · ALETO', depth: 14, pos: 'bl' },
-        { label: 'DATA · AI · WEB', depth: -20, pos: 'br' },
+        { label: '4× #1 · BOOTCAMPS', depth: -20, pos: 'br' },
       ],
       bgMarquee: ['FULL STACK', 'LARAVEL & GITOPS', 'DATA SCIENCE', 'POWER BI & QLIK', 'ASTRO & CLOUDFLARE'],
     },

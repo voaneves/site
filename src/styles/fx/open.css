@@ -15,8 +15,7 @@
   .vn-hero__strap, .vn-hero-portrait__frame { --d: 2; }
   .vn-hero__actions > :nth-child(1) { --d: 3; }
   .vn-hero__actions > :nth-child(2), .vn-hero-chip--tl { --d: 4; }
-  .vn-hero__actions > :nth-child(3), .vn-hero-chip--tr { --d: 5; }
-  .vn-hero-chip--bl { --d: 6; }
-  .vn-hero-chip--br { --d: 7; }
-  .vn-hero-badge { --d: 8; }
+  .vn-hero__actions > :nth-child(3) { --d: 5; }
+  .vn-hero-chip--br { --d: 6; }
+  .vn-hero-badge { --d: 7; }
 }

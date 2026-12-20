@@ -57,10 +57,13 @@
   :root[data-theme="dark"] {
     --w-hero: var(--vn-ref-ink-950); --w-about: var(--vn-ref-ink-1000); --w-numbers: var(--vn-ref-ink-900); --w-services: var(--vn-ref-ink-1000);
   }
-  #quem-sou::before { background: var(--w-hero); }
+  /* The three top wedges are a 3vw top border on a zero-height box, not a filled box: the same triangle once clipped,
+     and nothing axe's contrast check mistakes for a ground behind the section's text. */
+  :is(#quem-sou, #expertise, #perguntas)::before { height: 0; background: none; border-top: 3vw solid; }
+  #quem-sou::before { border-top-color: var(--w-hero); }
   #numeros::before { background: var(--w-about); }
-  #expertise::before { background: var(--w-numbers); }
-  #perguntas::before { background: var(--w-services); }
+  #expertise::before { border-top-color: var(--w-numbers); }
+  #perguntas::before { border-top-color: var(--w-services); }
 
   /* Hero keeps today's cream-on-ink values as var defaults (hero.css). */
   #inicio {

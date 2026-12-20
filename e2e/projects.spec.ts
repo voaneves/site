@@ -81,7 +81,7 @@ const record = () => {
   });
 };
 
-test('navigation transition is typed: cover, counter and reveal run, then everything is cleared', async ({ page }) => {
+test('navigation transition is typed: the push runs both halves, then the new page is live', async ({ page }) => {
   await page.addInitScript(record);
   await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto('/');
@@ -93,13 +93,10 @@ test('navigation transition is typed: cover, counter and reveal run, then everyt
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('vtAnims') ?? '')).toContain('vn-nav-in');
   const anims = (await page.evaluate(() => sessionStorage.getItem('vtAnims')))!;
   expect(anims).toContain('vn-nav-out');
-  expect(anims).toContain('vn-count');
-  await expect(page.locator('html')).not.toHaveClass(/vn-vt/, { timeout: 5000 });
-  await expect(page.locator('.vn-vt-count')).toBeHidden();
   await expect(page.locator('h1')).toBeVisible();
 });
 
-test('the theme toggle keeps its own reveal: no navigation rules, no counter', async ({ page }) => {
+test('the theme toggle keeps its own reveal: no navigation rules', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto('/projetos/caato/');
   const names = () => page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? ''));
@@ -108,9 +105,6 @@ test('the theme toggle keeps its own reveal: no navigation rules, no counter', a
   const seen = await names();
   expect(seen).not.toContain('vn-nav-in');
   expect(seen).not.toContain('vn-nav-out');
-  expect(seen).not.toContain('vn-count');
-  await expect(page.locator('html')).not.toHaveClass(/vn-vt/);
-  await expect(page.locator('.vn-vt-count')).toBeHidden();
 });
 
 test.describe('reduced motion', () => {
@@ -124,7 +118,6 @@ test.describe('reduced motion', () => {
     await row.click();
     await page.waitForURL('**/projetos/caato/');
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem('vtTypes'))).toBe('none');
-    await expect(page.locator('.vn-vt-count')).toBeHidden();
   });
 
   test('matchMedia reports reduce and no zoom or transition runs on the row thumbnails', async ({ page }) => {

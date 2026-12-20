@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/ui';
 import { PORTFOLIO } from '../../data/portfolio';
 import Words from '../Words.astro';
+import { caseImageSrcset } from '../../data/case-image';
 
 export interface Props {
   locale: Locale;
@@ -42,6 +43,8 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
             <div class="vn-project-row__media" data-enter="clip" data-vt={proj.slug}>
               <img
                 src={proj.image}
+                srcset={caseImageSrcset(proj.image)}
+                sizes="(max-width: 720px) 100vw, 25rem"
                 alt={proj.imageAlt}
                 width="1600"
                 height="800"

@@ -1,5 +1,8 @@
 @layer site {
   /* 04 Journey */
+  /* The sand panel opens on its eyebrow, not on a full section gap of empty ground (it read as a missing image). */
+  #jornada { padding-block-start: clamp(var(--vn-layout-pad-y-min), 6vw, 88px); }
+
   .vn-journey-controls {
     display: flex;
     align-items: center;

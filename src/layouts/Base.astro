@@ -209,16 +209,9 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   {graphs.map((entry) => (
     <script type="application/ld+json" set:html={JSON.stringify(entry)} />
   ))}
-  {/* pagereveal: marks the document while a navigation view transition reveals it (page counter). */}
   <script is:inline>
     (() => {
       document.documentElement.classList.add('js');
-      addEventListener('pagereveal', (e) => {
-        if (!e.viewTransition) return;
-        document.documentElement.classList.add('vn-vt');
-        const clean = () => document.documentElement.classList.remove('vn-vt');
-        e.viewTransition.finished.then(clean, clean);
-      });
       let s = null;
       try {
         s = localStorage.getItem('vn-theme');
@@ -243,7 +236,6 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     </div>
   )}
   <div class="vn-scroll-progress" id="vn-scroll-progress" aria-hidden="true"></div>
-  <div class="vn-vt-count" aria-hidden="true"></div>
 
   <header class="vn-navbar">
     <div class="vn-container vn-navbar__inner">

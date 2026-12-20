@@ -151,7 +151,11 @@ for (const theme of THEMES) {
       await open(page, theme);
       for (const [k, prev] of WEDGES) {
         await expect
-          .poll(() => page.evaluate((s) => getComputedStyle(document.querySelector(s)!, '::before').backgroundColor, selOf(k)), { message: k })
+          // Top wedges are a coloured top border on a zero-height box (themes.css); #numeros keeps a filled one
+          .poll(() => page.evaluate((s) => {
+            const st = getComputedStyle(document.querySelector(s)!, '::before');
+            return st.backgroundImage === 'none' && st.backgroundColor === 'rgba(0, 0, 0, 0)' ? st.borderTopColor : st.backgroundColor;
+          }, selOf(k)), { message: k })
           .toBe(EXPECTED[theme][prev]);
       }
       // Numbers has an arch instead of a wedge: its mask is filled with About's ground

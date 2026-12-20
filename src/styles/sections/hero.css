@@ -294,8 +294,6 @@
   }
 
   .vn-hero-chip--tl { top: 8%; left: -10px; }
-  .vn-hero-chip--tr { top: 20%; right: -10px; }
-  .vn-hero-chip--bl { bottom: 22%; left: -14px; }
   .vn-hero-chip--br { bottom: -2%; right: -6px; }
 
   .vn-hero-badge {
