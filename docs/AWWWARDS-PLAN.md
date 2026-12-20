@@ -4323,3 +4323,18 @@ Two blind critics on round 9 (mean 7.575) again put Creativity lowest (7 and 6.5
 The cover is `aria-hidden`; the link still announces the metric through a visually hidden `metricBadge`, as the chip did. On touch screens and without JS the cover stays: there it is the thumbnail, and the screenshot opens on the case page. The trail drops `gl-on` when its WebGL context is lost.
 
 Budget: the new rules live in the idle-adopted late sheet, so they cost lazy JS, not inline CSS. The lazy total goes from 24832 to 25344 B gz (now 25056), and the late chunk from 3072 to 3328 B gz (now about 3.2k).
+
+### Tenth round (2026-12, jury round 11)
+
+Two blind critics on round 10 scored 7.80 each (Design 8, Usability 8, Creativity 7, Content 8). Their Design notes were about finish, not concept.
+
+| Finding | Change |
+|---|---|
+| The odometer clips the display digits mid-glyph | Each digit cell carries .5em of air above and below (content-box, so the window stays one line), and the window clips .25em past the line box: the tall faces show whole and the neighbouring digits never do. The roll goes from 1.6 s + 70 ms a digit to 1.1 s + 40 ms, so it has settled when a visitor stops scrolling. `scripts/count.ts` |
+| A hairline of the screenshot shows above each type cover | Cover and shot share the frame's anti-aliased rounded clip, so the shot's colour bled through the cover's edge. The shot is transparent while covered, opaque the moment the wipe starts, and fades back .75 s after the cover slides home. Opacity, not visibility, so its alt text stays in the accessibility tree. `late/hover.css` |
+| A cover opens under a pointer resting on the row text | The wipe keys on the thumbnail's hover or the row's keyboard focus, not the whole row: a pointer resting on the text while the page scrolls under it no longer opens each cover in turn. `late/hover.css` |
+| The colour portrait is pointer-only | While keyboard focus is inside the hero, the whole portrait turns to colour and the "hover to reveal" hint hides. `sections/hero.css` |
+
+Checked and left: the muted captions measure 5:1 or more on their grounds (axe's 17 "needs review" nodes are text over images, SVG text and overlapping layers it cannot compute). `settledMs` on the phone stays at the tool's floor (see the eighth round).
+
+The choreography test accepts opacity 0 only for a shot under a type cover. `e2e/choreography.spec.ts`

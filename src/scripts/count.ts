@@ -1,11 +1,13 @@
 // D5: the [data-count] figures roll in like an odometer once they are on screen. The real text never changes
 // (screen readers and layout keep the final value); an aria-hidden overlay holds one reel per digit and is
-// removed when the reels stop. Each reel is 0-9 twice, so every digit travels at least one full turn.
+// removed when the reels stop. Each reel is 0-9 twice, so every digit travels at least one full turn. The display
+// faces overflow their tight line box, so each cell carries .5em of air above and below and the window clips .25em
+// past the box: the glyph in the window is whole and its neighbours never show.
 const STYLE =
   '[data-count]{position:relative}' +
-  '.vn-od{display:inline-block;height:1lh;vertical-align:bottom;clip-path:inset(0 -.25em)}' +
-  '.vn-od>span{display:block;transition:transform 1.6s cubic-bezier(.25,1,.5,1);transition-delay:calc(var(--c)*70ms)}' +
-  '.vn-od i{display:block;height:1lh;font-style:inherit}';
+  '.vn-od{display:inline-block;height:1lh;vertical-align:bottom;clip-path:inset(-.25em -.25em)}' +
+  '.vn-od>span{display:block;margin-top:-.5em;transition:transform 1.1s cubic-bezier(.25,1,.5,1);transition-delay:calc(var(--c)*40ms)}' +
+  '.vn-od i{display:block;box-sizing:content-box;height:1lh;padding-block:.5em;font-style:inherit}';
 
 export function init(root: Element): void {
   try {
@@ -55,7 +57,7 @@ export function init(root: Element): void {
       setTimeout(() => {
         ghost.remove();
         target.classList.remove('is-counting');
-      }, 1600 + reels.length * 70 + 150);
+      }, 1100 + reels.length * 40 + 150);
     }
   }, { rootMargin: '0px 0px -10% 0px' });
   root.querySelectorAll('[data-count]').forEach((el) => io.observe(el));

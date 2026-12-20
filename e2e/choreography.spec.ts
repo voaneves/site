@@ -48,11 +48,15 @@ function notSettled(sel: string) {
   return [...document.querySelectorAll(sel)]
     .filter((e) => {
       const cs = getComputedStyle(e);
+      // A project shot under its type cover stays transparent until the cover wipes off (late/hover.css): the two share
+      // an anti-aliased rounded clip, so a visible shot bled through the cover's edge. Only its opacity is exempt.
+      const covered = e.matches('img') && !!e.closest('.vn-project-row__media')?.querySelector('.vn-project-cover');
+      const opaque = (o: string) => o === '1' || (covered && o === '0');
       const zero = (v: string) => v === 'none' || v.split(' ').every((n) => parseFloat(n) === 0);
       // U7 parallax drives scale/translate from a scroll or view timeline on purpose (e.g. project thumbnails at
       // 1.18 inside their clip): that is choreography in progress, not an entrance left unfinished. Opacity still counts.
       const scrolled = e.getAnimations().some((a) => a.timeline && !(a.timeline instanceof DocumentTimeline));
-      if (scrolled) return cs.opacity !== '1';
+      if (scrolled) return !opaque(cs.opacity);
       // hover-fx.ts (loaded on idle or the first pointer move) gives [data-fx=tilt] cards a permanent resting
       // `transform: perspective(800px) rotateX(0) rotateY(0)...` that owns the hover tilt; its matrix3d is the identity
       // apart from the perspective term (m34). Only that resting matrix is tolerated: any rotation, translation or
@@ -66,7 +70,7 @@ function notSettled(sel: string) {
         return v.length === 16 && v.every((n, i) => (i === 11 ? n <= 0 && n > -0.01 : Math.abs(n - id[i]) < 1e-6));
       };
       const tilt = e.matches('[data-fx=tilt]');
-      return cs.opacity !== '1' || !zero(cs.translate) || !['none', '1'].includes(cs.scale) || !(tilt ? resting(cs.transform) : cs.transform === 'none');
+      return !opaque(cs.opacity) || !zero(cs.translate) || !['none', '1'].includes(cs.scale) || !(tilt ? resting(cs.transform) : cs.transform === 'none');
     })
     .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(/\s+/)[0]}[${e.getAttribute('data-enter')}]`);
 }
