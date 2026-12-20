@@ -2060,7 +2060,7 @@ not). No JS: no wordmark, "UTC−3". Touch: same as desktop.
 2. R3: `.vn-site-footer__inner` keeps `u-rise`. The wordmark is a sibling, and the animation is on its inner span.
 3. The footer grows when the late sheet arrives. It is the last element, so nothing below it shifts; a visitor
    already at the very bottom sees the page extend. Acceptable.
-4. `e2e/handoffs.spec.ts` test 9 ("Sinal set") measures the contact container's exit and the footer inner's rise; the
+4. `e2e/handoffs.spec.ts` test 9 ("Sinal set") checks that the contact container does not drift and measures the footer inner's rise; the
    taller footer changes neither selector. If its numeric thresholds fail, report the measured values instead of
    loosening them.
 5. The clock span is a `<span>`, not a `<time>`: its fallback text is not a valid time string.
