@@ -39,8 +39,27 @@
       animation-timing-function: cubic-bezier(.76, 0, .24, 1);
     }
 
-    @keyframes vn-nav-out { to { translate: 0 -25vh; } }
+    /* The old page dims as it rides up, so a mid-push frame reads as one sheet under another, not a double. */
+    @keyframes vn-nav-out { to { translate: 0 -25vh; filter: brightness(.6); } }
     @keyframes vn-nav-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+    /* Persistent chrome: the bar, the hero name and the portrait stage hold still across a push (PT/EN switch),
+       morphing in place while the rest of the page moves. Scoped to the typed push, so the theme toggle still
+       captures them in the root. An unpaired one (home to case) waits for the wipe, which reaches the top last. */
+    :root:active-view-transition-type(nav) .vn-navbar { view-transition-name: vn-bar; }
+    :root:active-view-transition-type(nav) .vn-hero__title { view-transition-name: vn-name; }
+    :root:active-view-transition-type(nav) .vn-hero__stage { view-transition-name: vn-stage; }
+    /* Paired chrome swaps its text in one cut (a PT/EN crossfade would garble both words); the group still morphs. */
+    :root:active-view-transition-type(nav)::view-transition-old(vn-bar),
+    :root:active-view-transition-type(nav)::view-transition-old(vn-name),
+    :root:active-view-transition-type(nav)::view-transition-old(vn-stage) { animation: none; opacity: 0; }
+    :root:active-view-transition-type(nav)::view-transition-new(vn-bar),
+    :root:active-view-transition-type(nav)::view-transition-new(vn-name),
+    :root:active-view-transition-type(nav)::view-transition-new(vn-stage) { animation: none; }
+    :root:active-view-transition-type(nav)::view-transition-new(*):only-child { animation: vn-nav-late .4s both; }
+    :root:active-view-transition-type(nav)::view-transition-old(*):only-child { animation: vn-nav-gone .4s cubic-bezier(.76, 0, .24, 1) both; }
+    @keyframes vn-nav-late { 0%, 80% { opacity: 0; } }
+    @keyframes vn-nav-gone { 80% { opacity: 1; } to { translate: 0 -25vh; filter: brightness(.6); opacity: 0; } }
   }
 
   /* Static per-slug names (CSP forbids inline styles). Row thumbnail and case hero image share them. */

@@ -90,9 +90,10 @@
   }
 
   .vn-arc { width: 28px; height: 28px; margin-inline-start: 2px; rotate: -90deg; overflow: visible }
-  .vn-arc circle { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 8 100; transition: stroke-dasharray .8s cubic-bezier(.25,1,.5,1) }
-  .vn-service-card__cta:is(:hover, :focus-visible) .vn-arc circle { stroke-dasharray: 50 100 }
-  @media (prefers-reduced-motion: reduce) { .vn-arc circle { stroke-dasharray: 50 100; transition: none } }
+  .vn-arc circle { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0 100; stroke-opacity: 0; transition: stroke-dasharray .8s cubic-bezier(.25,1,.5,1), stroke-opacity .2s }
+  /* Not drawn at rest: a resting sliver read as a stray glyph. Hover or focus draws half the ring. */
+  .vn-service-card__cta:is(:hover, :focus-visible) .vn-arc circle { stroke-dasharray: 50 100; stroke-opacity: 1 }
+  @media (prefers-reduced-motion: reduce) { .vn-arc circle { transition: none } }
 
   /* Sticky stack: from 900px, plain motion-OK only. */
   @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {

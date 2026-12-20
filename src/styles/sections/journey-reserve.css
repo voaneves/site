@@ -1,0 +1,20 @@
+/* Home only (imported by components/home/Journey.astro), so the case and text pages do not carry it.
+   Unlayered on purpose (see R2 in docs/AWWWARDS-PLAN.md): a component import is emitted before the layout's sheet, and
+   an "@layer site" here would register the site layer ahead of the brand's vn.* layers. Unlayered, it also beats the
+   layered content-visibility: auto of sections/render-cost.css. */
+/* C3: the pinned Jornada (fx/journey-pin.css) is ~2.8k px taller than the swipe carousel, and its sheet arrives with the
+   first interaction. Its height is reserved here from the first layout, under the pin's own guards, so a focus or
+   scrollIntoView below Jornada made before then is not computed against the shorter section (it landed ~2.8k px
+   short). The run's pinned height minus the header pull-up the pin adds gives the same page length either way.
+   Always laid out (no seeded --ci): on CI's Linux fonts a seeded head height was ~68 px off (CLS 0.03 on a fast scroll). */
+@supports (animation-timeline: view()) {
+  @media screen and (min-width: 1081px) and (min-height: 740px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #jornada {
+      --j-side: calc(max(0px, (100vw - var(--vn-layout-container-max)) / 2) + clamp(var(--vn-layout-pad-x-min), 5vw, var(--vn-layout-pad-x-max)));
+      --j-travel: calc(var(--j-n, 9) * 376px - 16px + 2 * var(--j-side) - 100vw);
+      content-visibility: visible;
+    }
+    /* html.js: without JS the pin's sheet never arrives, and the reserve would be ~2.8k px of empty page. */
+    html.js .vn-journey-run { min-height: calc(100svh + 1.25 * var(--j-travel) - var(--nav-h, 73px)); }
+  }
+}

@@ -8,6 +8,8 @@
     --vn-text: var(--vn-ink);
     --vn-text-muted: var(--vn-ink);
     --vn-line: rgb(10 10 10 / 0.4);
+    /* The note is the last line: the section's full bottom padding left a slab of empty red above the footer. */
+    padding-block-end: var(--vn-space-9);
   }
 
   .vn-contact-band > .vn-container {

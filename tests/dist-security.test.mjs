@@ -56,18 +56,18 @@ eachPage('every inline <style> body is covered by a CSP style-src hash', (p) => 
 // is not assertable); what matters is that every page ships the same, complete policy.
 distTest('all pages ship byte-identical CSP policies', () => {
   const pages = ROUTES.map(loadPage);
-  // Case pages inline their own <style> block (case.css), so their style-src carries one extra hash: compare every
-  // directive except style-src for equality, and require each page's style-src to include the home page's hashes.
+  // style-src differs by page: the home (sections/journey-reserve.css), the case pages (case.css) and the text pages
+  // (beat.css) each inline a different <style> block. Only those hashes may differ: every other directive, and
+  // style-src's non-hash sources, must match; each page's style hashes are checked against its own <style> blocks above.
   const split = (p) => {
     const c = parseCsp(cspOf(p));
-    const { 'style-src': style, ...rest } = c;
-    return { style, rest: JSON.stringify(rest) };
+    const style = [...(c['style-src'] ?? [])].filter((t) => !t.startsWith("'sha256-")).sort();
+    return { rest: JSON.stringify({ ...c, 'style-src': style }) };
   };
   const base = split(pages[0]);
   for (const p of pages) {
     const c = split(p);
     assert.equal(c.rest, base.rest, `${p.route} has a different CSP`);
-    for (const h of base.style) assert.ok(c.style.includes(h), `${p.route} style-src lacks ${h}`);
   }
 });
 

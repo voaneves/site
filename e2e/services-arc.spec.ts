@@ -43,10 +43,17 @@ test.describe('services arc CTA', () => {
     await expect.poll(() => dash(ring)).toBeGreaterThan(start + 30);
   });
 
-  test('reduced motion shows the final arc without transition', async ({ page }) => {
+  test('reduced motion draws the arc on focus without transition', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const ring = page.locator('.vn-service-card__cta .vn-arc circle').first();
+    const cta = page.locator('.vn-service-card__cta').first();
+    const ring = cta.locator('.vn-arc circle');
+    // not drawn at rest (a resting sliver read as a stray glyph); focus draws half the ring at once
+    expect(await dash(ring)).toBe(0);
+    await cta.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(cta).toBeFocused();
     expect(await dash(ring)).toBeGreaterThan(45);
     const dur = await ring.evaluate((el) => getComputedStyle(el).transitionDuration);
     expect(parseFloat(dur)).toBe(0);

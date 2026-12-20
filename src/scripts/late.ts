@@ -6,11 +6,12 @@ import footer from '../styles/late/footer.css?inline';
 // visitor, reduced motion and touch included. Motion inside it is guarded by its own media queries.
 export function init(): void {
   try {
-    // --vn-p drives the rail's CSS counter; it must be a registered integer to interpolate.
+    // --vn-y drives the rail's live "Y 0412" readout (section x 100 + percent through it); it must be a registered
+    // integer to interpolate. Already registered, or no Houdini: the percent then jumps halfway, the section still shows.
     try {
-      CSS.registerProperty({ name: '--vn-p', syntax: '<integer>', inherits: false, initialValue: '0' });
+      CSS.registerProperty({ name: '--vn-y', syntax: '<integer>', inherits: false, initialValue: '0' });
     } catch {
-      /* already registered, or no Houdini: the number then jumps from 00 to 99 halfway, the line still fills */
+      /* see above */
     }
     // --vn-late is the stable marker tests use to tell this sheet from the motion sheets (it survives minification).
     const sh = new CSSStyleSheet();
