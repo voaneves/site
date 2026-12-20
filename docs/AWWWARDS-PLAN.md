@@ -4112,7 +4112,7 @@ command menu). For each row capture frames at the listed moments and compare wit
 | Contact band, pointer resting outside it for 3 s | 1440 x 900 | light | Dots breathe; stops when scrolled away |
 | Contact title | 390 x 844, 320 x 640 | pt-BR, en | Fills the line, no overflow, two lines |
 | Page end | 1440 x 900, 390 x 844 | light, dark | Wordmark edge to edge, red dot, rises as the footer enters; Palmas time correct |
-| Click a project row; click "next project"; language switch; Back | 1440 x 900, 390 x 844 | light, dark | Wipe up to ink, counter 0 to 100, thumbnail flies (row to case only), reveal from below; about 1.5 s |
+| Click a project row; click "next project"; language switch; Back | 1440 x 900, 390 x 844 | light, dark | The old page lifts a quarter of the screen while the new one is clipped up from below over it, 0.4 s on one ease; the thumbnail flies (row to case only) |
 | Theme toggle, on the home and on a case page | 1440 x 900 | to dark, to light | The circular reveal and the dawn arch exactly as before the pass; no counter, no ink cover |
 | Mouse wheel: three notches down, one up | 1440 x 900 | light | Glides and stops; pinned Jornada, hand-offs and rail stay in step |
 | Pointer strokes over a thumbnail and the case hero | 1440 x 900 | light, dark | Image smears and settles; no seam; ink elsewhere |
@@ -4132,7 +4132,7 @@ $env:LHCI_FORM='desktop'; npx --yes @lhci/cli autorun --config=lighthouserc.cjs
 Both must exit 0: 100 in the four categories on the five URLs, LCP at most 1200 ms (mobile) and 800 ms (desktop),
 CLS at most 0.01, TBT at most 50 ms, median of three runs. Run each command a second time; a single failing round is
 a failure. From the reports in `.lighthouseci/`, record for `/` on both forms: performance score, LCP, Speed Index,
-TBT, CLS, and the LCP element (it must be the `h1` or the portrait image, never the preloader or the counter).
+TBT, CLS, and the LCP element (it must be the `h1` or the portrait image, never the preloader).
 
 If a round fails, the tasks most likely responsible, in this order, and what to do:
 
@@ -4148,7 +4148,7 @@ If a round fails, the tasks most likely responsible, in this order, and what to 
 1. The deploy workflow run for the final commit is green, including its production Lighthouse job.
 2. `https://voaneves.com/` and `https://voaneves.com/en/` serve the new build: the HTML contains `vn-rail` and
    `vn-foot-mark` (`curl -s https://voaneves.com/ | Select-String 'vn-foot-mark' -Quiet` prints True), and
-   `https://voaneves.com/projetos/caato/` contains `vn-vt-count`.
+   `https://voaneves.com/projetos/caato/` contains `vn-nav-in`.
 3. Response headers still carry the CSP with hashes and no `unsafe-inline` for scripts
    (`curl -sI https://voaneves.com/ | Select-String 'content-security-policy'`), and the browser console on `/`,
    `/en/` and a case page shows no CSP violation and no error, after a full scroll, a theme toggle and one
@@ -4176,7 +4176,7 @@ new client JS on first load, Lighthouse 100 in the four categories on every audi
 | 2 | Project rows read as text with stamps | Thumbnails grow to `clamp(11rem, 28vw, 25rem)`; on pointer devices they rest in greyscale and a red signal line wipes the colour back on hover. `sections/projects.css`, `late/hover.css` |
 | 3 | Phone scrolling dropped frames | The late sheet no longer un-defers every section in one task: one section per idle slot, nearest first, only after 300 ms without scrolling (`data-cv`). `scripts/late.ts`, `late/footer.css` |
 | 4 | Phone first screen had no face and no actions | At 720 px and below the portrait sits beside the strap with the three CTAs, all above the fold; the portrait column is `min(8.5rem, 34vw)` so the title line stays the LCP element. `sections/hero.css` |
-| 5 | No signature moment of its own | The page-transition counter now lands under a red rule with the hero coordinates (`-10.2° · -48.3° · PALMAS`). `sections/transitions.css` |
+| 5 | No signature moment of its own | The page-transition counter now lands under a red rule with the hero coordinates (`-10.2° · -48.3° · PALMAS`). `sections/transitions.css` (replaced in the third round, below) |
 | 6 | Case pages were thin | Numbered structure (01 problem, 02 decision, 03 verified outcomes), the problem as a pull quote, outcomes as a numbered ledger. No new facts or numbers. `CaseStudyPage.astro`, `sections/case.css`, `data/portfolio.ts` |
 | 7 | Logo and breadcrumb had no hover | The V mark tips over and the wordmark steps after it; the case breadcrumb gets the nav underline wipe. `late/hover.css` |
 | 8 | Phone project index floated beside a wrapped title | The index heads the text block. `sections/projects.css` |
@@ -4204,8 +4204,25 @@ Revisit if images move into `src/` or the portraits drop their canvas and script
    whole home stays smooth; the project index sits above each title.
 2. Desktop: hover a project row (colour returns behind a red line), the logo (the V tips over) and, on a case page,
    the breadcrumb (underline wipes in).
-3. Open a project from the home: the curtain shows the red rule, the coordinates and the counter; Back returns.
+3. Open a project from the home: the home lifts away and the case rises from below over it in about 0.4 s; the
+   thumbnail flies into the case hero; Back returns the same way.
 4. Scroll to the contact band on red: labels and buttons read solid; the navbar over it is bold ink.
 5. Case page: 01, 02, 03 headings; the problem reads as a pull quote; outcomes are numbered 01, 02, ...
 6. System setting "reduce motion" on: no page transition, no logo turn, hovers change colour only.
 7. `/404` (any wrong URL) in both themes.
+8. Phone: scroll the project list slowly; each thumbnail starts grey and a red line crosses it as it enters,
+   leaving the colour behind.
+
+### Third round (2026-12)
+
+A third blind critic ranked seven items. Six are changes; the seventh (frame rate) was measured under a parallel
+load: the idle machine holds 38 to 52 fps on the throttled phone, inside the existing budget.
+
+| # | Finding | Change |
+|---|---|---|
+| 1 | Project thumbnails flashed empty and loaded the 1600 px file | The frame holds `--vn-surface-soft` while the lazy image loads, and the `<img>` gets a `srcset` with the 800 px variant. `Projects.astro`, `data/case-image.ts`, `sections/projects.css` |
+| 2 | The transition counter read as a loading screen | Counter and curtain removed. Navigation is a typed push: the old page lifts `25vh`, the new one is clipped up from below, 0.4 s, `cubic-bezier(.76,0,.24,1)`. `sections/transitions.css`, `Base.astro` |
+| 3 | Low-contrast warnings over the section wedges | The three top wedges are a 3vw top border on a zero-height box, the same triangle, so nothing is read as a ground behind the text. The rest of the axe "needs review" list is decorative glyph spans and gradients, covered by the pixel contrast gate. `sections/themes.css` |
+| 4 | A dead band above Jornada | Top padding `clamp(var(--vn-layout-pad-y-min), 6vw, 88px)`. `sections/journey.css` |
+| 5 | Four hero chips crowded the portrait | Two chips, diagonal: `ENGENHEIRO · UNICAMP` and `4× 1º LUGAR · BOOTCAMPS`. `data/portfolio.ts`, `sections/hero.css`, `fx/open.css` |
+| 6 | Thumbnails were only in colour on a touch screen, and on desktop only after the first interaction | The ink rest and the red line moved from the late sheet into `sections/projects.css`; on touch with motion allowed a view timeline washes the colour in as the row scrolls in. Touch with reduced motion stays in colour. `sections/projects.css`, `late/hover.css` |
