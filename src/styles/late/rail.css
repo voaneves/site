@@ -38,7 +38,9 @@
     @keyframes vn-y { from { --vn-y: 0; } to { --vn-y: 100; } }
     .vn-rail__line { width: 1px; height: 96px; background: rgb(255 255 255 / .3); }
     .vn-rail__line i { display: block; width: 100%; height: 100%; background: #fff; transform-origin: 50% 0; animation-name: vn-rail-l; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); }
-    .vn-rail__cue { writing-mode: vertical-rl; text-transform: uppercase; }
+    /* both labels run vertical so the rail is one 11px column: a horizontal "Y 0176" was ~60px wide and touched content at 64px */
+    .vn-rail__n, .vn-rail__cue { writing-mode: vertical-rl; }
+    .vn-rail__cue { text-transform: uppercase; }
     .vn-rail__cue::after { content: "Scroll →"; } /* generated text (axe cannot model the blend colour); vertical-rl turns the arrow to point down */
     /* C3: while Jornada is pinned (journey.ts sets .vn-jpin) the section has its own counter and bar; slide out, then hide */
     .vn-rail { transition: translate .3s var(--vn-ease-out), visibility 0s; }

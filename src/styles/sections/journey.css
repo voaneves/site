@@ -125,13 +125,6 @@
     color: var(--vn-signal-ink);
   }
 
-  .vn-journey-card__bullets {
-    display: grid;
-    gap: 6px;
-    padding-left: var(--vn-space-4);
-    list-style: disc;
-  }
-
   .vn-archive-details {
     margin-block-start: var(--vn-space-6);
     border: 1px solid var(--vn-line);

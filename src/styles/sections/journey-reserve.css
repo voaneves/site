@@ -18,3 +18,28 @@
     html.js .vn-journey-run { min-height: calc(100svh + 1.25 * var(--j-travel) - var(--nav-h, 73px)); }
   }
 }
+/* Home only too: the one highlight under each card, and the current role leads the run on the signal surface, its title a step up; same box, so the pin's travel holds. */
+.vn-journey-card__note {
+  margin-block-start: auto;
+  padding-block-start: var(--vn-space-3);
+  border-block-start: 1px solid var(--vn-line);
+}
+
+.vn-journey-card--lead {
+  background: var(--vn-surface-signal);
+  border-color: var(--vn-surface-signal);
+  color: var(--vn-text-on-signal);
+}
+
+.vn-journey-card--lead :is(.vn-journey-card__idx, .vn-journey-card__period, .vn-journey-card__company, .vn-muted) {
+  color: inherit;
+}
+
+.vn-journey-card--lead .vn-journey-card__note {
+  border-color: currentColor;
+}
+
+.vn-journey-card--lead h3 {
+  font-size: var(--vn-type-h3-size);
+  line-height: var(--vn-type-h3-line-height);
+}

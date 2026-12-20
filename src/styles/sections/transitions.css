@@ -22,7 +22,7 @@
     }
 
     /* Typed navigation: one continuous 0.4s push. The new page wipes up from the bottom edge while the old one
-       rides up a quarter of that distance beneath it, so no frame shows a blank ground; the shared thumbnail morphs
+       lifts a little beneath it, so no frame shows a blank ground; the shared thumbnail morphs
        on the same curve. */
     :root:active-view-transition-type(nav)::view-transition-old(root) {
       animation: vn-nav-out .4s cubic-bezier(.76, 0, .24, 1) both;
@@ -40,7 +40,7 @@
     }
 
     /* The old page dims as it rides up, so a mid-push frame reads as one sheet under another, not a double. */
-    @keyframes vn-nav-out { to { translate: 0 -25vh; filter: brightness(.6); } }
+    @keyframes vn-nav-out { to { translate: 0 -4vh; filter: brightness(.6); } } /* a short lift: a 25vh push slid the old hero copy under the held name */
     @keyframes vn-nav-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 
     /* Persistent chrome: the bar, the hero name and the portrait stage hold still across a push (PT/EN switch),
@@ -57,9 +57,12 @@
     :root:active-view-transition-type(nav)::view-transition-new(vn-name),
     :root:active-view-transition-type(nav)::view-transition-new(vn-stage) { animation: none; }
     :root:active-view-transition-type(nav)::view-transition-new(*):only-child { animation: vn-nav-late .4s both; }
-    :root:active-view-transition-type(nav)::view-transition-old(*):only-child { animation: vn-nav-gone .4s cubic-bezier(.76, 0, .24, 1) both; }
+    :root:active-view-transition-type(nav)::view-transition-old(*):only-child { animation: vn-nav-gone .2s ease-out both; }
     @keyframes vn-nav-late { 0%, 80% { opacity: 0; } }
-    @keyframes vn-nav-gone { 80% { opacity: 1; } to { translate: 0 -25vh; filter: brightness(.6); opacity: 0; } }
+    /* An unpaired old one (another row's thumbnail) lifts with the old page and is gone before the wipe passes it:
+       held to 80% it floated over the new hero.
+       The explicit from: an unpaired held one (the home name or stage, going to a case) starts from the hold's opacity 0 and would blink out. */
+    @keyframes vn-nav-gone { from { opacity: 1; } to { translate: 0 -4vh; filter: brightness(.6); opacity: 0; } }
   }
 
   /* Static per-slug names (CSP forbids inline styles). Row thumbnail and case hero image share them. */
