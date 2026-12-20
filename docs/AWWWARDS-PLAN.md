@@ -4275,3 +4275,18 @@ Two blind critics (mean 7.8) ranked fifteen items between them; the overlaps are
 | The MTE case image is a flat red slab around a mockup | The red is part of the bitmap; a CSS crop costs inline bytes the case pages do not have (14333 of 14336 B). Needs a new source image. |
 
 Budget: the case pages' inline CSS is 14333 B gz against a 14336 cap (`contact.css` is shared), so any new global CSS byte needs a matching cut or a justified cap raise. The `late` chunk is 2894 B gz (cap 2816 -> 3072) and the lazy total 24627 B gz (cap 24576 -> 24832) for the rail readout; see the Budgets table. The Jornada height reserve (`sections/journey-reserve.css`) applies only under `html.js`: without JS the pin's sheet never arrives. Left open: one oversized type-led figure, a signature interaction on the project list, a shorter phone page (services and Jornada at 390 px).
+
+### Seventh round (2026-12, jury round 8)
+
+Two blind critics (mean 7.8: Design 8, Usability 8, Creativity 7, Content 8) ranked the items below; the overlaps are merged here.
+
+| Finding | Change |
+|---|---|
+| The hero name read as "Nezves" | At the title's -0.045em tracking, the WONK `v` of the italic display cut touched both `e`s. The accent line now tracks at +0.02em. Measured: no overflow at 360 or 390 px. `sections/hero.css` |
+| The rail readout `Y 0176` touched content at 64 px | The counter runs vertical, like the cue under it, so the rail is one 11 px column. `late/rail.css` |
+| Jornada reads as nine equal cards of bullets | Each card keeps one highlight, set as a note at its foot; the full list stays in the CV and the case data. The first card (the current role) sits on the signal surface with its title a step up. The box size is unchanged, so the pin's 360 + 16 px travel holds. Contrast: 4.6:1 light, 5.5:1 dark. `components/home/Journey.astro`, `sections/journey-reserve.css` |
+| The page transition slid the old hero copy under the held name | The old page lifts 4vh, not a quarter of the wipe. An unpaired old element, such as another row's thumbnail, fades out in 0.2 s, so it is gone before the wipe reaches it. `sections/transitions.css` |
+
+Budget: the note and lead-card rules live in the home-only `sections/journey-reserve.css` (unlayered, see R2). `journey.css` is global, and the case pages' inline CSS is 14325 of 14336 B gz.
+
+Tried and reverted: `html:not(:focus-within) { scroll-behavior: auto }` in `late/hover.css`. It made screenshots land on time, but it applied to the whole page and made the contrast and drawer-link e2e flaky. The jury's screenshot script now scrolls with `behavior: 'instant'` instead, so the brand's smooth scroll stays.

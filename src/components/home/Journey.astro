@@ -73,7 +73,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         aria-label={L[locale].region}
       >
         {c.journey.items.map((item, idx) => (
-          <article class={`vn-journey-card ${item.current ? 'vn-journey-card--current' : ''}`}>
+          <article
+            class={`vn-journey-card ${item.current ? 'vn-journey-card--current' : ''} ${idx === 0 ? 'vn-journey-card--lead' : ''}`}
+            data-surface={idx === 0 ? 'signal' : undefined}
+          >
             <div class="vn-journey-card__top">
               <img
                 src={item.logo}
@@ -90,11 +93,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <h3 class="vn-type-h4">{item.role}</h3>
             <p class="vn-type-body-strong vn-journey-card__company">{item.company}</p>
             <p class="vn-type-body-sm vn-muted">{item.summary}</p>
-            <ul class="vn-journey-card__bullets">
-              {item.highlights.map((h) => (
-                <li class="vn-type-caption">{h}</li>
-              ))}
-            </ul>
+            {/* one highlight per card: the rest of item.highlights is kept for the CV and the case data */}
+            <p class="vn-type-caption vn-journey-card__note">{item.highlights[0]}</p>
           </article>
         ))}
       </div>
