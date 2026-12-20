@@ -1,6 +1,6 @@
 # _headers — Cloudflare Pages
-# Speculation-Rules: Cloudflare Speed Brain keeps an origin header, so its /cdn-cgi/speculation prefetches
-# (503 whenever the HTML is not in the edge cache) stop. Ours: hover prefetch of same-origin pages only.
+# Speculation-Rules: Cloudflare keeps an origin header, so Speed Brain stops injecting /cdn-cgi/speculation. The edge
+# answers any uncached `Sec-Purpose: prefetch` with 503 and HTML is never edge-cached, so our rule set is empty.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
