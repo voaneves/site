@@ -22,8 +22,9 @@
     }
 
     /* Typed navigation: one continuous 0.4s bloom, the full stop after the name grown to a page. The new page opens
-       as a circle from the centre while the old one draws back a little over the signal red, so mid-push frames read
-       as a red-ringed dot, never a dimmed double; the held chrome and the shared thumbnail morph on the same curve. */
+       as a circle from the centre while the old one draws back into the signal red, gone by a third of it, so mid-push
+       frames read as a red-ringed dot with no outgoing text at its edge; the held chrome and the shared thumbnail
+       morph on the same curve. */
     :root:active-view-transition-type(nav)::view-transition-group(root) { background: var(--vn-signal); }
     :root:active-view-transition-type(nav)::view-transition-old(root) {
       animation: vn-nav-out .4s cubic-bezier(.76, 0, .24, 1) both;
@@ -41,7 +42,7 @@
     }
 
     /* circle(71%) reaches the corners: a circle() percentage resolves against the diagonal over the square root of 2. */
-    @keyframes vn-nav-out { to { scale: .92; } }
+    @keyframes vn-nav-out { 35% { opacity: 0; } to { scale: .92; opacity: 0; } }
     @keyframes vn-nav-in { from { clip-path: circle(0); } to { clip-path: circle(71%); } }
 
     /* Persistent chrome: the bar, the hero name and the portrait stage hold still across a push (PT/EN switch),

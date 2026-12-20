@@ -25,6 +25,8 @@ const L = { 'pt-br': { cta: 'Ver case' }, en: { cta: 'View case' } }[locale];
 // site's "signal, not noise" made literal. One seeded noise strip (40 steps of 4 units, y within ±8) is shared as
 // #vn-noise; each tile reads it from its own offset, and its red step starts where that tile's noise ends. The step
 // height is the relative gain of an "a → b" metric (0 → 1 is the full height), a fixed full step for single figures.
+// The noise's own viewport keeps 40 units above the trace, room for the louder noise of the entry (fx/parallax.css); below,
+// it stops at the trace's floor so the noise never crosses the figure.
 let seed = 7;
 const ys = [0];
 for (let k = 0; k < 40; k++) { seed = (seed * 16807) % 2147483647; ys.push(Math.max(-8, Math.min(8, Math.round((seed / 2147483647 - .5) * 14 - ys[k] * .4)))); }
@@ -70,7 +72,7 @@ const trace = (value: string, i: number) => {
               <span class="vn-project-cover" aria-hidden="true">
                 <span class="vn-type-micro vn-project-cover__cap">{proj.heroMetrics[0].label}</span>
                 {(() => { const t = trace(proj.heroMetrics[0].value, idx); return (
-                  <svg class="vn-project-cover__trace" viewBox="0 0 200 40" preserveAspectRatio="none"><svg width="120"><use href="#vn-noise" x={t.x} y={t.yb} /></svg><path class="vn-project-cover__to" d={`M120 ${t.y0}V10H200`} /></svg>
+                  <svg class="vn-project-cover__trace" viewBox="0 0 200 40" preserveAspectRatio="none"><svg width="120" y="-40" height="80"><use href="#vn-noise" x={t.x} y={t.yb + 40} transform-origin={`0 ${t.yb + 48}`} /></svg><path class="vn-project-cover__to" d={`M120 ${t.y0}V10H200`} /></svg>
                 ); })()}
                 <span class="vn-project-cover__fig">{proj.heroMetrics[0].value.split(' → ').map((v, i) => <>{i > 0 && <span class="vn-project-cover__to"> → </span>}{v}</>)}</span>
               </span>
