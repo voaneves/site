@@ -27,5 +27,12 @@
       .vn-service-card { animation-name: vn-frame; animation-timing-function: cubic-bezier(.25, 1, .5, 1); animation-fill-mode: backwards; animation-timeline: view(); animation-range: entry 0% entry 80%; }
       .vn-service-card:focus-within { animation: none; }
     }
+    /* From 900px each sticky card is covered by the next one (services.css): its body fades first, so the overlap never
+       slices the title mid-glyph; only the head row (first child: number, tag, price) stays in the visible strip. Focus
+       inside a card restores it. The last card is never covered: with no next timeline it would sit faded out. */
+    @media (min-width: 900px) {
+      @keyframes vn-hush { to { opacity: 0; } }
+      .vn-service-card:not(:last-child, :focus-within) > :not(:first-child) { animation: vn-hush linear both; animation-timeline: var(--nx); animation-range: entry 100% contain 25%; }
+    }
   }
 }
