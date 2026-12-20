@@ -4338,3 +4338,11 @@ Two blind critics on round 10 scored 7.80 each (Design 8, Usability 8, Creativit
 Checked and left: the muted captions measure 5:1 or more on their grounds (axe's 17 "needs review" nodes are text over images, SVG text and overlapping layers it cannot compute). `settledMs` on the phone stays at the tool's floor (see the eighth round).
 
 The choreography test accepts opacity 0 only for a shot under a type cover. `e2e/choreography.spec.ts`
+
+### Eleventh round (2026-12, jury round 12)
+
+Round 11 held at 7.80 from both critics (Design 8, Usability 8, Creativity 7, Content 8). The weighted score moves only in whole category points, and the rubric defines no Content 9, so 8.4 needs Design 9 with Creativity 8 (or Usability 9 with Creativity 9). In sixteen scorecards no critic has given a 9 in any of the four.
+
+| Finding | Change |
+|---|---|
+| d-90-a: the curtain shows the page half swapped (PT menu, EN body) | Part fixed. The push now wipes down from the top, where the held bar and name already show the new page, so no old strip sits above new chrome; the old page sinks under it. A mid-wipe frame still shows two pages, which is what a wipe is: a solid curtain that covers before it reveals would add a blank frame, so that part is declined. `sections/transitions.css` |

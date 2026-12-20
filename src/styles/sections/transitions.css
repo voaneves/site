@@ -21,9 +21,9 @@
       animation-timing-function: var(--vn-ease-out);
     }
 
-    /* Typed navigation: one continuous 0.4s push. The new page wipes up from the bottom edge while the old one
-       lifts a little beneath it, so no frame shows a blank ground; the shared thumbnail morphs
-       on the same curve. */
+    /* Typed navigation: one continuous 0.4s push. The new page wipes down from the top edge, where the held bar
+       and name already show it, while the old one sinks a little beneath it, so no frame shows a blank ground or
+       an old strip above new chrome; the shared thumbnail morphs on the same curve. */
     :root:active-view-transition-type(nav)::view-transition-old(root) {
       animation: vn-nav-out .4s cubic-bezier(.76, 0, .24, 1) both;
       mix-blend-mode: normal;
@@ -39,13 +39,13 @@
       animation-timing-function: cubic-bezier(.76, 0, .24, 1);
     }
 
-    /* The old page dims as it rides up, so a mid-push frame reads as one sheet under another, not a double. */
-    @keyframes vn-nav-out { to { translate: 0 -4vh; filter: brightness(.6); } } /* a short lift: a 25vh push slid the old hero copy under the held name */
-    @keyframes vn-nav-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+    /* The old page dims as it sinks, so a mid-push frame reads as one sheet under another, not a double. */
+    @keyframes vn-nav-out { to { translate: 0 4vh; filter: brightness(.6); } } /* a short drop: a 25vh push slid the old hero copy under the held name */
+    @keyframes vn-nav-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
     /* Persistent chrome: the bar, the hero name and the portrait stage hold still across a push (PT/EN switch),
        morphing in place while the rest of the page moves. Scoped to the typed push, so the theme toggle still
-       captures them in the root. An unpaired one (home to case) waits for the wipe, which reaches the top last. */
+       captures them in the root. An unpaired one (home to case) waits for the wipe to finish. */
     :root:active-view-transition-type(nav) .vn-navbar { view-transition-name: vn-bar; }
     :root:active-view-transition-type(nav) .vn-hero__title { view-transition-name: vn-name; }
     :root:active-view-transition-type(nav) .vn-hero__stage { view-transition-name: vn-stage; }
@@ -59,10 +59,10 @@
     :root:active-view-transition-type(nav)::view-transition-new(*):only-child { animation: vn-nav-late .4s both; }
     :root:active-view-transition-type(nav)::view-transition-old(*):only-child { animation: vn-nav-gone .2s ease-out both; }
     @keyframes vn-nav-late { 0%, 80% { opacity: 0; } }
-    /* An unpaired old one (another row's thumbnail) lifts with the old page and is gone before the wipe passes it:
+    /* An unpaired old one (another row's thumbnail) sinks with the old page and is gone before the wipe passes it:
        held to 80% it floated over the new hero.
        The explicit from: an unpaired held one (the home name or stage, going to a case) starts from the hold's opacity 0 and would blink out. */
-    @keyframes vn-nav-gone { from { opacity: 1; } to { translate: 0 -4vh; filter: brightness(.6); opacity: 0; } }
+    @keyframes vn-nav-gone { from { opacity: 1; } to { translate: 0 4vh; filter: brightness(.6); opacity: 0; } }
   }
 
   /* Static per-slug names (CSP forbids inline styles). Row thumbnail and case hero image share them. */
