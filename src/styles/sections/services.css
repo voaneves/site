@@ -144,25 +144,6 @@
         animation-timeline: var(--nx, none);
         animation-range: entry 60% contain 70%;
       }
-
-      /* The next card slides over this one: its body fades first, so the overlap never slices the title
-         mid-glyph; only the head row (number, tag, price) stays in the visible strip. Focus restores it. The last
-         card is never covered: with no next timeline it would sit at the end state, faded out. */
-      .vn-service-card:not(.vn-svc-7) > :not(.vn-service-card__head) {
-        animation: vn-svc-hush linear both;
-        animation-timeline: var(--nx, none);
-        animation-range: entry 100% contain 25%;
-      }
-
-      .vn-service-card:not(.vn-svc-7):focus-within > :not(.vn-service-card__head) {
-        animation: none;
-      }
-    }
-  }
-
-  @keyframes vn-svc-hush {
-    to {
-      opacity: 0;
     }
   }
 
