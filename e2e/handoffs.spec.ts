@@ -168,12 +168,9 @@ test.describe('handoffs, timelines', () => {
     expect(num(b)).toBeLessThan(num(a));
   });
 
-  test('9 Sinal set: contact container drifts, footer inner rises', async ({ page }) => {
+  test('9 Sinal set: contact container stays put (no slab of red at the page end), footer inner rises', async ({ page }) => {
     await ready(page);
-    const v5 = await at(page, '#contato > .vn-container', 'exit', 0.03, 'translate');
-    const v1 = await at(page, '#contato > .vn-container', 'exit', 0.08, 'translate');
-    expect(num(v5, 1)).toBeLessThan(-3);
-    expect(num(v1, 1)).toBeLessThan(num(v5, 1));
+    expect(await at(page, '#contato > .vn-container', 'exit', 0.08, 'translate')).toBe('none');
     const f0 = await at(page, '.vn-site-footer', 'entry', 0.05, 'translate', undefined, '.vn-site-footer__inner');
     const f1 = await at(page, '.vn-site-footer', 'entry', 1, 'translate', undefined, '.vn-site-footer__inner');
     expect(num(f0, 1)).toBeGreaterThan(40);
@@ -194,7 +191,7 @@ test.describe('handoffs, timelines', () => {
 
   test('focus inside a drifting container releases its translate and keeps it clear of the header', async ({ page }) => {
     await ready(page);
-    for (const sel of ['#numeros > .vn-container', '#contato > .vn-container', '#jornada > .vn-container:first-of-type']) {
+    for (const sel of ['#numeros > .vn-container', '#jornada > .vn-container:first-of-type']) {
       const before = await at(page, sel, 'exit', 0.5, 'translate');
       expect(before, sel).not.toBe('none');
       const res = await page.evaluate((s) => {
@@ -233,7 +230,7 @@ test.describe('handoffs, wiring', () => {
   test.use({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
   test('every hand-off resolves to a named animation on a Scroll/View timeline', async ({ page }) => {
     await ready(page);
-    const sels = ['.vn-hero__inner', '.vn-arch', '#jornada', '#servicos', '#contato', '.vn-stats-hero-grid', '.vn-site-footer__inner', '#numeros > .vn-container', '#jornada > .vn-container:first-of-type', '#contato > .vn-container'];
+    const sels = ['.vn-hero__inner', '.vn-arch', '#jornada', '#servicos', '#contato', '.vn-stats-hero-grid', '.vn-site-footer__inner', '#numeros > .vn-container', '#jornada > .vn-container:first-of-type'];
     for (const q of sels) {
       await page.evaluate((s) => document.querySelector(s)!.scrollIntoView({ block: 'center' }), q);
       await expect.poll(() => page.evaluate((s) => getComputedStyle(document.querySelector(s)!).animationName, q), { message: q }).toMatch(/^u-/);

@@ -549,7 +549,7 @@ Every timeline rule lives inside `@media screen and (prefers-reduced-motion: no-
 | Projects → Services | **Horizon rise** | `#servicos` clip-path goes from `inset(4rem 0 0 round 50% 50% 0 0 / 4rem 4rem 0 0)` to `inset(0 round 0)` over e 0–80%. It echoes the "dawn" theme VT. A clip-path never breaks `position:sticky`, so the stack is unaffected |
 | Services → FAQ | **Wedge lift + drift** | `#perguntas::before` scales Y 0→1. The FAQ h2 gets `data-drift` (markup in U7f), which reuses the existing inline drift |
 | FAQ → Contact | **Lamp on** | The existing wipe becomes scrubbed: `#contato` clip-path goes from `inset(4rem 5vw 0 round 3rem)` to `inset(0 round 0)` over e 0–100%. The animation overrides the U4 transition only where timelines exist. Elsewhere the IO wipe stays |
-| Contact → footer | **Sinal set** | The `#contato > .vn-container` translate goes 0→−10vh over x 0–100%. `.vn-site-footer__inner` rises 4rem→0 over footer e 0–100% |
+| Contact → footer | **Sinal set** | The `#contato > .vn-container` stays put (its old 0→−10vh drift left a slab of empty red at the page end, since the short footer never lets that exit finish). `.vn-site-footer__inner` rises 4rem→0 over footer e 0–100% |
 
 Rule: **never fade text on exit**. Opacity is used only on the decorative scrim, so axe contrast holds at any scroll position.
 
