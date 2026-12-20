@@ -136,7 +136,7 @@ distTest('_headers: the service worker file is never cached hard', () => {
   assert.match(b.headers['Cache-Control'], /no-cache|max-age=0|no-store/);
 });
 
-distTest('_headers: our own Speculation-Rules header (keeps Cloudflare Speed Brain off) points at a valid same-origin rule set', () => {
+distTest('_headers: our own Speculation-Rules header (keeps Cloudflare Speed Brain off) points at an empty rule set', () => {
   const blocks = parseHeaders(headers());
   const v = blocks.find((b) => b.pattern === '/*').headers['Speculation-Rules'];
   assert.equal(v, '"/speculation-rules.json"');
@@ -144,19 +144,10 @@ distTest('_headers: our own Speculation-Rules header (keeps Cloudflare Speed Bra
   assert.equal(r.headers['Content-Type'], 'application/speculationrules+json');
   assert.match(r.headers['Cache-Control'] ?? '', /max-age=\d+/);
   assert.doesNotMatch(r.headers['Cache-Control'], /immutable/);
+  // Cloudflare answers any `Sec-Purpose: prefetch` request it has not cached with 503, and HTML here is never
+  // edge-cached, so the rule set stays empty: the header alone keeps Speed Brain from injecting its own.
   const rules = JSON.parse(readDist('speculation-rules.json'));
-  assert.ok(rules.prefetch?.length, 'prefetch rules');
-  assert.ok(!('prerender' in rules), 'no prerender: pages run their own entry effects');
-  for (const rule of rules.prefetch) {
-    assert.notEqual(rule.eagerness, 'immediate');
-    assert.match(JSON.stringify(rule.where), /cdn-cgi/, 'excludes /cdn-cgi/*');
-  }
-  // Redirect sources resolve elsewhere (a PDF, another host): hovering one must not prefetch it.
-  const excluded = rules.prefetch.flatMap((rule) => rule.where.and.map((c) => c.not?.href_matches).filter(Boolean)).map((pat) => new URLPattern(pat, ORIGIN));
-  const isExcluded = (p) => excluded.some((u) => u.test(new URL(p, ORIGIN)));
-  const sources = readRepo('public/_redirects').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)[0]);
-  for (const src of sources.filter((x) => !x.endsWith('/worker.min.js'))) assert.ok(isExcluded(src.replace(/\*$/, 'x')), `prefetch rules exclude redirect ${src}`);
-  for (const page of ['/', '/en/', '/projetos/mte/']) assert.ok(!isExcluded(page), `${page} stays prefetchable`);
+  for (const action of ['prefetch', 'prerender']) assert.equal((rules[action] ?? []).length, 0, `no ${action} rules`);
 });
 
 distTest('_headers: no cache rule marks HTML immutable, and preview hosts are noindex', () => {
