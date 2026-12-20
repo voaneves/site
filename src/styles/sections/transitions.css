@@ -21,9 +21,10 @@
       animation-timing-function: var(--vn-ease-out);
     }
 
-    /* Typed navigation: one continuous 0.4s push. The new page wipes down from the top edge, where the held bar
-       and name already show it, while the old one sinks a little beneath it, so no frame shows a blank ground or
-       an old strip above new chrome; the shared thumbnail morphs on the same curve. */
+    /* Typed navigation: one continuous 0.4s bloom, the full stop after the name grown to a page. The new page opens
+       as a circle from the centre while the old one draws back a little over the signal red, so mid-push frames read
+       as a red-ringed dot, never a dimmed double; the held chrome and the shared thumbnail morph on the same curve. */
+    :root:active-view-transition-type(nav)::view-transition-group(root) { background: var(--vn-signal); }
     :root:active-view-transition-type(nav)::view-transition-old(root) {
       animation: vn-nav-out .4s cubic-bezier(.76, 0, .24, 1) both;
       mix-blend-mode: normal;
@@ -39,9 +40,9 @@
       animation-timing-function: cubic-bezier(.76, 0, .24, 1);
     }
 
-    /* The old page dims as it sinks, so a mid-push frame reads as one sheet under another, not a double. */
-    @keyframes vn-nav-out { to { translate: 0 4vh; filter: brightness(.6); } } /* a short drop: a 25vh push slid the old hero copy under the held name */
-    @keyframes vn-nav-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    /* circle(71%) reaches the corners: a circle() percentage resolves against the diagonal over the square root of 2. */
+    @keyframes vn-nav-out { to { scale: .92; } }
+    @keyframes vn-nav-in { from { clip-path: circle(0); } to { clip-path: circle(71%); } }
 
     /* Persistent chrome: the bar, the hero name and the portrait stage hold still across a push (PT/EN switch),
        morphing in place while the rest of the page moves. Scoped to the typed push, so the theme toggle still
@@ -59,10 +60,10 @@
     :root:active-view-transition-type(nav)::view-transition-new(*):only-child { animation: vn-nav-late .4s both; }
     :root:active-view-transition-type(nav)::view-transition-old(*):only-child { animation: vn-nav-gone .2s ease-out both; }
     @keyframes vn-nav-late { 0%, 80% { opacity: 0; } }
-    /* An unpaired old one (another row's thumbnail) sinks with the old page and is gone before the wipe passes it:
+    /* An unpaired old one (another row's thumbnail) fades with the old page and is gone before the bloom reaches it:
        held to 80% it floated over the new hero.
        The explicit from: an unpaired held one (the home name or stage, going to a case) starts from the hold's opacity 0 and would blink out. */
-    @keyframes vn-nav-gone { from { opacity: 1; } to { translate: 0 4vh; filter: brightness(.6); opacity: 0; } }
+    @keyframes vn-nav-gone { from { opacity: 1; } to { scale: .92; opacity: 0; } }
   }
 
   /* Static per-slug names (CSP forbids inline styles). Row thumbnail and case hero image share them. */

@@ -167,9 +167,9 @@ for (const loc of LOCALES) {
     assert.ok(P.expertise.pauseLabel && P.expertise.resumeLabel && P.expertise.pauseLabel !== P.expertise.resumeLabel);
   });
 
-  test(`${loc} · hero: two chips on opposite corners, portrait alt, CTAs`, () => {
+  test(`${loc} · hero: one chip (the seal is the second satellite), portrait alt, CTAs`, () => {
     const h = P.hero;
-    assert.deepEqual(h.chips.map((c) => c.pos).sort(), ['br', 'tl']);
+    assert.deepEqual(h.chips.map((c) => c.pos), ['tl']);
     assert.ok(h.portraitAlt.length >= 15);
     assert.ok(h.ctaPrimary && h.ctaSecondary && h.ctaCv);
     assert.ok(h.sub.length > 80);

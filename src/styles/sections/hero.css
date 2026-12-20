@@ -312,12 +312,14 @@
   }
 
   .vn-hero-chip--tl { top: 8%; left: -10px; }
-  .vn-hero-chip--br { bottom: -2%; right: -6px; }
 
+  /* The seal sits off the photo's top-right corner, touching only its rounded edge: anchored to the card's right
+     side (centred in the stage, min(100%, 340px) wide inside the 16px padding), not to the stage's. Clamped inside the
+     stage: the hero clips its overflow, and the narrow two-column stage (1081 to 1180px) cut the seal's edge. */
   .vn-hero-badge {
     position: absolute;
-    right: 6%;
-    top: -10px;
+    left: min(50% + min(50% - 16px, 170px) - 30px, 100% - 112px);
+    top: -76px;
     width: 112px;
     height: 112px;
     display: grid;
