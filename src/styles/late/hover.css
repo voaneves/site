@@ -4,7 +4,7 @@
 /* Button hover colours (were a string in main.ts). */
 .vn-hero-btn-ghost:hover:not(:disabled) { background-color: var(--hero-btn-fg); border-color: var(--hero-btn-fg); color: var(--g-bg); }
 .vn-hero-btn-cv:hover:not(:disabled) { background-color: color-mix(in srgb, var(--hero-btn-fg) 12%, transparent); color: var(--hero-btn-fg); }
-[data-surface="signal"] .vn-btn--primary:hover:not(:disabled) { background-color: var(--vn-cream); color: var(--vn-ink); box-shadow: var(--vn-shadow-lift); }
+:is([data-surface="signal"], [data-ground="signal"]) .vn-btn--primary:hover:not(:disabled) { background-color: var(--vn-cream); color: var(--vn-ink); box-shadow: var(--vn-shadow-lift); }
 .vn-contact-secondary:hover:not(:disabled) { background-color: var(--vn-ink); border-color: var(--vn-ink); color: var(--vn-cream); }
 
 /* Case pages: spec-row wipe and pager lift (were a string in main.ts). */
@@ -24,6 +24,19 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-fx="roll"]:hover > span > span { transform: translateY(-100%); }
 }
+/* Logo: the V mark tips over and the wordmark steps after it. Case breadcrumb: the nav's underline wipe. */
+/* Rotate the disc and dot, not the group: CSS transform-origin would also move the group's scale attribute. */
+.vn-navbar__brand g > * { transform-origin: 256px 256px; }
+.vn-navbar__brand:is(:hover, :focus-visible) g > * { rotate: -20deg; }
+.vn-navbar__brand:is(:hover, :focus-visible) text { translate: 3px 0; }
+.vn-case-crumb a { position: relative; }
+.vn-case-crumb a::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.vn-case-crumb a:is(:hover, :focus-visible) { color: var(--vn-cream); }
+.vn-case-crumb a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .vn-navbar__brand :is(g > *, text) { transition: rotate .5s var(--vn-ease-spring), translate .5s var(--vn-ease-spring); }
+  .vn-case-crumb a::after { transition: transform .5s cubic-bezier(.25, 1, .5, 1); }
+}
 
 /* Project thumbnails: hover zoom. transform, so it composes with the clip unveil, which owns `scale`. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -31,8 +44,22 @@
   html .vn-work-row.vn-project-row:is(:hover, :focus-visible) .vn-project-row__media img { transform: scale(1.06); }
 }
 
+/* Project shots rest in ink; reading a row sends a red signal line across and leaves the colour behind it.
+   Pointer devices only: phones keep the colour and skip the blend layer. */
+@media (hover: hover) {
+  .vn-project-row__media::before, .vn-project-row__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .vn-project-row__media::before { background: #777; mix-blend-mode: saturation; clip-path: inset(0 0 0 0); }
+  .vn-project-row__media::after { border-inline-end: 2px solid var(--vn-signal); translate: -100% 0; }
+  .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::before { clip-path: inset(0 0 0 100%); }
+  .vn-work-row:is(:hover, :focus-visible) .vn-project-row__media::after { translate: 0 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vn-project-row__media::before { transition: clip-path .75s cubic-bezier(.65, 0, .35, 1); }
+  .vn-project-row__media::after { transition: translate .75s cubic-bezier(.65, 0, .35, 1); }
+}
+
 /* Numbers: pointer spotlight layer of the impact cards (--mx/--my are written by hover-fx.ts). */
-.vn-impact-card { background: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--vn-signal, #ff4d00) 16%, transparent), transparent 70%), var(--vn-ref-ink-925); }
+.vn-impact-card { background: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--vn-signal) 16%, transparent), transparent 70%), var(--vn-ref-ink-925); }
 
 /* Marquee: pause under the pointer (the .is-paused toggle stays inline in expertise.css). */
 .vn-marquee-stack:hover .vn-marquee__track { animation-play-state: paused; }
@@ -62,4 +89,9 @@
   /* Contact band (red): the label stays ink and the fill is cream, so the label keeps 4.6:1 on red and 16:1 on cream
      at every frame (cream on red is only 3.6:1 while the flipped label is still over the unfilled part). */
   .vn-contact-secondary { --fill: var(--vn-cream); --fill-fg: var(--vn-ink); }
+
+  /* Motion cues where hover was colour only: the back arrow nudges home, the theme glyph turns half a circle. */
+  .vn-case-back > span:first-child, #vn-theme-toggle svg { display: inline-block; transition: transform .45s cubic-bezier(.25, 1, .5, 1); }
+  .vn-case-back:is(:hover, :focus-visible) > span:first-child { transform: translateX(-4px); }
+  #vn-theme-toggle:is(:hover, :focus-visible) svg { transform: rotate(180deg); }
 }

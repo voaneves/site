@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
-import { engage } from './lib/site';
+import { engage, lateDone } from './lib/site';
 
-const late = async (page: Page) => { await engage(page); await page.waitForFunction(() => 'late' in document.documentElement.dataset); };
+const late = async (page: Page) => { await engage(page); await lateDone(page); };
 const bottom = (page: Page) =>
   page.evaluate(async () => {
     for (let i = 0; i < 3; i++) {

@@ -132,13 +132,36 @@
     gap: var(--vn-space-3);
   }
 
+  /* The problem reads as a pull quote; the outcomes as a numbered ledger. */
+  .vn-case-pull {
+    margin: 0;
+    padding-inline-start: var(--vn-space-5);
+    border-inline-start: 3px solid var(--vn-signal);
+    font: 400 clamp(1.4rem, 2.4vw, 2rem) / 1.3 var(--vn-font-display);
+  }
+
   .vn-case-outcomes {
     overflow-x: clip;
     /* items enter from 3.5rem right: never widen the page */
     display: grid;
-    gap: var(--vn-space-3);
-    padding-left: var(--vn-space-5);
-    list-style: disc;
+    padding: 0;
+    list-style: none;
+    counter-reset: o;
+  }
+
+  .vn-case-outcomes li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    padding-block: var(--vn-space-4);
+    border-top: 1px solid var(--vn-line);
+    counter-increment: o;
+  }
+
+  .vn-case-outcomes li::before {
+    content: counter(o, decimal-leading-zero);
+    padding-top: .5em;
+    font: 500 .75rem / 1 var(--vn-font-mono);
+    color: var(--vn-signal-ink);
   }
 
   .vn-case-pager {
@@ -169,6 +192,12 @@
     justify-content: space-between;
     gap: var(--vn-space-4);
     color: var(--vn-ink);
+  }
+
+  .vn-case-cta__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
   }
 
   /* Spec-row wipe and pager lift (hover, focus-within, focus-visible) live in src/scripts/main.ts, adopted on case pages. */

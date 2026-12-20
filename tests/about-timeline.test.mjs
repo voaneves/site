@@ -15,8 +15,8 @@ const variant = (locale, edit) => {
 const item = (c, id) => c.journey.items.find((i) => i.id === id);
 
 const EXPECTED = {
-  'pt-br': { aleto: 'Mar 2026 — Atual', sebrae: 'Set 2022 — Mar 2026' },
-  en: { aleto: 'Mar 2026 — Present', sebrae: 'Sep 2022 — Mar 2026' },
+  'pt-br': { aleto: 'Mar 2026 → Atual', sebrae: 'Set 2022 → Mar 2026' },
+  en: { aleto: 'Mar 2026 → Present', sebrae: 'Sep 2022 → Mar 2026' },
 };
 
 for (const [locale, exp] of Object.entries(EXPECTED)) {
@@ -24,7 +24,7 @@ for (const [locale, exp] of Object.entries(EXPECTED)) {
     const t = aboutTimeline(PORTFOLIO[locale]);
     assert.equal(t.length, 3);
     assert.deepEqual(t.map((n) => n.org), ['ALETO', 'SEBRAE Tocantins', 'DIO']);
-    assert.deepEqual(t.map((n) => n.period), [exp.aleto, exp.sebrae, '2023 — 2025']);
+    assert.deepEqual(t.map((n) => n.period), [exp.aleto, exp.sebrae, '2023 → 2025']);
     assert.equal(t[0].current, true);
     for (const n of t) {
       assert.ok(n.sub.length > 0);
@@ -68,7 +68,7 @@ test('splitPeriod / joinPeriod: with, without and with odd separators', () => {
   assert.deepEqual(splitPeriod('Set 2022'), { start: 'Set 2022', end: 'Set 2022' }, 'no separator: the whole text on both sides');
   assert.deepEqual(splitPeriod('Jan-Mar 2022'), { start: 'Jan-Mar 2022', end: 'Jan-Mar 2022' }, 'a hyphen without spaces is not a separator');
   assert.deepEqual(splitPeriod(''), { start: '', end: '' });
-  assert.equal(joinPeriod('A', 'B'), 'A — B');
+  assert.equal(joinPeriod('A', 'B'), 'A → B');
   assert.equal(joinPeriod('A', 'A'), 'A');
   assert.equal(joinPeriod('A', ''), 'A');
   assert.equal(joinPeriod('', 'B'), 'B');
@@ -78,7 +78,7 @@ test('splitPeriod / joinPeriod: with, without and with odd separators', () => {
 test('aboutTimeline: SEBRAE period survives journey periods without the separator (defined fallback, no "undefined")', () => {
   for (const locale of ['pt-br', 'en']) {
     const both = aboutTimeline(variant(locale, (c) => { item(c, 'sebrae-ali').period = 'Set 2022'; item(c, 'sebrae-uge').period = 'Mar 2026'; }));
-    assert.equal(both[1].period, 'Set 2022 — Mar 2026');
+    assert.equal(both[1].period, 'Set 2022 → Mar 2026');
     const oneOpen = aboutTimeline(variant(locale, (c) => { item(c, 'sebrae-uge').period = 'Out 2024'; }));
     assert.ok(oneOpen[1].period.endsWith('Out 2024'), oneOpen[1].period);
     const empty = aboutTimeline(variant(locale, (c) => { item(c, 'sebrae-ali').period = ''; item(c, 'sebrae-uge').period = ''; }));
@@ -88,7 +88,7 @@ test('aboutTimeline: SEBRAE period survives journey periods without the separato
 });
 
 test('yearRange: years in the texts, a single year, no years', () => {
-  assert.equal(yearRange(['Santander Bootcamp 2025', 'Santander Bootcamp 2023', 'Bootcamp Nexa 2024']), '2023 — 2025');
+  assert.equal(yearRange(['Santander Bootcamp 2025', 'Santander Bootcamp 2023', 'Bootcamp Nexa 2024']), '2023 → 2025');
   assert.equal(yearRange(['Bootcamp 2024', 'Outro 2024']), '2024');
   assert.equal(yearRange(['Bootcamp Nexa', 'Sem ano']), '');
   assert.equal(yearRange([]), '');

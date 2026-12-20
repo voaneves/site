@@ -19,7 +19,8 @@
    a far anchor, a quick scroll to the end) then lays a section out at its real size while the visitor watches: the
    contact band corrected 944 -> 876 px on CI's Linux fonts and moved the footer (CLS 0.03), and End landed 22 px short
    of the bottom. This sheet lands on the first interaction (never inside a Lighthouse load), so from then on every
-   section is laid out at its real size. contain: paint keeps exactly the clipping content-visibility gave them. */
-:is(#quem-sou, #numeros, #expertise, #jornada, #projetos, #servicos, #perguntas, #contato) { content-visibility: visible; contain: paint; }
+   section is laid out at its real size, one section per idle slot (late.ts sets data-cv: all at once was one 250 ms
+   task on a 4x-throttled phone, in the middle of the first scroll). contain: paint keeps exactly the clipping content-visibility gave them. */
+:is(#quem-sou, #numeros, #expertise, #jornada, #projetos, #servicos, #perguntas, #contato)[data-cv] { content-visibility: visible; contain: paint; }
 .vn-foot-mark span { display: inline-block; }
 .vn-foot-mark i { font-style: inherit; color: var(--vn-signal-ink); }

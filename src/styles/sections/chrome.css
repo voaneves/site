@@ -66,6 +66,27 @@
     background: currentColor;
   }
 
+  /* Ink on the red reads 4.6:1, but 12px semibold mono looks faint there: full opacity and bold
+     (mono advance widths do not change with weight, so nothing reflows when the ground flips). */
+  .vn-navbar[data-ground="signal"] :is(.vn-navbar__link, .vn-btn--ghost),
+  .vn-btn--signal,
+  .vn-contact-band :is(.vn-eyebrow, .vn-type-label, .vn-type-tag, .vn-btn--secondary) {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .vn-navbar[data-ground="signal"] .vn-navbar__link { color: var(--vn-ink); }
+
+  /* The primary pill is ink, so on an ink ground (dark theme, inverse surfaces) it turns cream to keep its shape;
+     red grounds keep the ink pill. */
+  .vn-btn--primary {
+    --vn-button-primary-bg: light-dark(var(--vn-ink), var(--vn-cream));
+    --vn-button-primary-fg: light-dark(var(--vn-cream), var(--vn-ink));
+  }
+  [data-surface="inverse"] .vn-btn--primary { --vn-button-primary-bg: var(--vn-cream); --vn-button-primary-fg: var(--vn-ink); }
+  :is([data-surface="signal"], [data-ground="signal"]) .vn-btn--primary { --vn-button-primary-bg: var(--vn-ink); --vn-button-primary-fg: var(--vn-cream); }
+  .vn-contact-band :is(.vn-contact-sub, .vn-contact-note) { font-weight: 500; }
+
   .vn-navbar__link.is-active::after {
     transform: scaleX(1);
   }

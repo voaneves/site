@@ -327,4 +327,27 @@
     font-size: 20px;
     color: var(--vn-ref-red-400);
   }
+
+  /* Phones: the portrait sits beside the strap and the CTAs right under the name, so the first screen
+     carries the face and the actions (the copy wrapper dissolves into the hero grid). */
+  @media (max-width: 720px) {
+    /* Specificity beats responsive.css; the portrait stays smaller than the title line, which remains the LCP. */
+    .vn-hero .vn-hero__inner {
+      grid-template-columns: min(8.5rem, 34vw) minmax(0, 1fr);
+      grid-template-areas: "strip strip" "title title" "stage strap" "stage actions" "sub sub";
+      column-gap: var(--vn-space-4);
+      row-gap: 0;
+      align-items: start;
+    }
+    .vn-hero__copy { display: contents; }
+    .vn-hero__title { grid-area: title; }
+    .vn-hero__strap { grid-area: strap; margin: 0; }
+    .vn-hero__sub { grid-area: sub; margin-block-start: var(--vn-space-6); }
+    .vn-hero__actions { grid-area: actions; flex-direction: column; align-items: stretch; align-self: end; gap: var(--vn-space-2); margin: 0; }
+    .vn-hero__actions .vn-btn { padding-inline: var(--vn-space-3); letter-spacing: 0.1em; white-space: normal; text-align: center; }
+    .vn-hero__stage { grid-area: stage; padding: 0; }
+    .vn-hero-portrait { width: 100%; }
+    .vn-hero-portrait__frame { inset: 6px; }
+    .vn-hero-portrait__hint { left: 8px; right: 8px; bottom: 8px; padding: 4px 6px; text-align: center; letter-spacing: 0.04em; }
+  }
 }

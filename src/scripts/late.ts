@@ -16,11 +16,38 @@ export function init(): void {
     const sh = new CSSStyleSheet();
     sh.replaceSync(`@layer site{:root{--vn-late:1}${hover}${rail}${footer}}`);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sh];
-    document.documentElement.dataset.late = ''; // ready flag: tests wait on it
+    undefer();
   } catch {
     /* no constructable stylesheets: the page keeps its inline styles */
   }
   clock();
+}
+
+// Deferred sections get laid out at their real size one per idle slot, nearest first (footer.css keys on data-cv):
+// doing all of them in the adoption task was a 250 ms frame on a throttled phone, mid first scroll.
+function undefer(): void {
+  const secs = [...document.querySelectorAll<HTMLElement>('#quem-sou,#numeros,#expertise,#jornada,#projetos,#servicos,#perguntas,#contato')];
+  // A section's first real layout costs ~60 ms on a slow phone: only spend it while the page is not scrolling.
+  let moved = performance.now(); // the engaging gesture may itself be a scroll
+  const onScroll = () => { moved = performance.now(); };
+  addEventListener('scroll', onScroll, { passive: true });
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 16));
+  const step = () => {
+    if (performance.now() - moved < 300) return void setTimeout(step, 300);
+    if (!secs.length) return removeEventListener('scroll', onScroll);
+    // Nearest to the middle of the screen first, re-aimed every slot: the visitor may have moved since the last one.
+    const y = scrollY + innerHeight / 2;
+    const far = (e: HTMLElement) => Math.abs(e.offsetTop + e.offsetHeight / 2 - y);
+    secs.sort((a, b) => far(a) - far(b));
+    const s = secs.shift()!;
+    // A section above the screen may change height: keep what is on screen still. Where scroll anchoring already
+    // did that (not Safari) the section's bottom has not moved and this scrolls by 0.
+    const b = s.getBoundingClientRect().bottom;
+    s.dataset.cv = '';
+    if (b < 0) scrollTo({ top: scrollY + s.getBoundingClientRect().bottom - b, behavior: 'instant' });
+    idle(step);
+  };
+  idle(step);
 }
 
 // D1: Palmas local time in the footer (the static "UTC−3" stays if the time zone is unknown).

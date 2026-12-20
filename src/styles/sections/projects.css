@@ -23,7 +23,8 @@
 
   .vn-project-row__media {
     --vn-radius-2xl: var(--vn-radius-md);
-    flex: 0 0 clamp(11rem, 22vw, 18.75rem);
+    flex: 0 0 clamp(11rem, 28vw, 25rem);
+    position: relative;
     border: 1px solid var(--vn-line);
     border-radius: var(--vn-radius-md);
     --r: var(--vn-radius-md);
@@ -62,6 +63,12 @@
 
     .vn-project-row__text {
       flex: 1 1 12rem;
+    }
+
+    /* Phones: the index heads the text block instead of floating beside a wrapped title. */
+    .vn-project-row__idx {
+      flex-basis: 100%;
+      margin-block-end: calc(-1 * var(--vn-space-4));
     }
   }
 }

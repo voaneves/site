@@ -37,7 +37,7 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
       </div>
 
       <div class="vn-case-hero__meta">
-        <p class="vn-eyebrow vn-case-eyebrow" data-fx="scramble"><span aria-hidden="true">[ </span>Case — {project.year}<span aria-hidden="true"> ]</span></p>
+        <p class="vn-eyebrow vn-case-eyebrow" data-fx="scramble"><span aria-hidden="true">[ </span>Case / {project.year}<span aria-hidden="true"> ]</span></p>
         <span class="vn-case-badge">{project.metricBadge}</span>
       </div>
 
@@ -119,7 +119,7 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
         <div class="vn-case-prose">
           <section class="vn-case-chapter" data-cursor-zone="read" data-stagger>
             <h2 class="vn-type-h3" data-enter="mask"><Words text={c.caseUi.challengeTitle} /></h2>
-            <p class="vn-type-lead vn-muted" data-enter="lines">{project.challenge}</p>
+            <p class="vn-case-pull" data-enter="lines">{project.challenge}</p>
           </section>
 
           <section class="vn-case-chapter" data-cursor-zone="read" data-stagger>
@@ -129,11 +129,11 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
 
           <section class="vn-case-chapter" data-cursor-zone="read">
             <h2 class="vn-type-h3" data-enter="mask"><Words text={c.caseUi.outcomesTitle} /></h2>
-            <ul class="vn-case-outcomes" data-stagger>
+            <ol class="vn-case-outcomes" role="list" data-stagger>
               {project.outcomes.map((out) => (
                 <li class="vn-type-lead" data-enter="right">{out}</li>
               ))}
-            </ul>
+            </ol>
           </section>
         </div>
       </div>
@@ -157,7 +157,7 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
       <div data-enter><a class="vn-btn vn-btn--primary vn-btn--lg vn-magnetic" data-magnetic data-cursor-label={locale === 'en' ? 'TALK' : 'FALAR'} href={`${homeHref}#contato`}>
         <span>{c.caseUi.ctaButton}</span>
       </a></div>
-      <p data-enter><a class="vn-type-body-strong" href={`${homeHref}#servicos`}>{c.caseUi.servicesLink}</a></p>
+      <p data-enter><a class="vn-type-body-strong vn-case-cta__link" href={`${homeHref}#servicos`}>{c.caseUi.servicesLink}</a></p>
     </div>
   </section>
 </article>
