@@ -22,7 +22,8 @@
     animation-play-state: paused;
   }
 
-  .vn-marquee__item {
+  /* Bare spans keep the doubled track light; the accent alternates by position (rows start on opposite beats). */
+  .vn-marquee__track > span {
     font-family: var(--vn-font-display);
     font-style: italic;
     font-weight: 800;
@@ -32,7 +33,8 @@
     white-space: nowrap;
   }
 
-  .vn-marquee__item--accent {
+  .vn-marquee--fwd > .vn-marquee__track > span:nth-child(even),
+  .vn-marquee--rev > .vn-marquee__track > span:nth-child(odd) {
     font-family: var(--vn-font-mono);
     font-style: normal;
     color: var(--vn-signal-ink);

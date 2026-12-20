@@ -52,29 +52,20 @@ eachPage('every inline <style> body is covered by a CSP style-src hash', (p) => 
   assert.deepEqual(missing, []);
 });
 
-// Astro emits one site-wide hash list (some hashes belong to pre-minification script bodies, so "stale hash"
-// is not assertable); what matters is that every page ships the same, complete policy.
-distTest('all pages ship byte-identical CSP policies', () => {
+// Each page's CSP carries only the hashes of its own inline code (scripts/lib/csp-prune.mjs), so hash lists differ by
+// page; every other directive, and every non-hash source, must be the same everywhere.
+distTest('all pages ship the same CSP apart from their own hashes', () => {
   const pages = ROUTES.map(loadPage);
-  // style-src differs by page: the home (sections/journey-reserve.css), the case pages (case.css) and the text pages
-  // (beat.css) each inline a different <style> block. Only those hashes may differ: every other directive, and
-  // style-src's non-hash sources, must match; each page's style hashes are checked against its own <style> blocks above.
-  const split = (p) => {
-    const c = parseCsp(cspOf(p));
-    const style = [...(c['style-src'] ?? [])].filter((t) => !t.startsWith("'sha256-")).sort();
-    return { rest: JSON.stringify({ ...c, 'style-src': style }) };
-  };
-  const base = split(pages[0]);
-  for (const p of pages) {
-    const c = split(p);
-    assert.equal(c.rest, base.rest, `${p.route} has a different CSP`);
-  }
+  const rest = (p) => JSON.stringify(Object.fromEntries(Object.entries(parseCsp(cspOf(p))).map(([k, v]) => [k, v.filter((t) => !t.startsWith("'sha256-")).sort()])));
+  const base = rest(pages[0]);
+  for (const p of pages) assert.equal(rest(p), base, `${p.route} has a different CSP`);
 });
 
-distTest('the CSP carries a bounded number of hashes (no unbounded growth)', () => {
-  const csp = parseCsp(cspOf(loadPage('/')));
-  const n = [...csp['script-src'], ...csp['style-src']].filter((h) => h.startsWith("'sha256-")).length;
-  assert.ok(n >= 4 && n <= 40, `${n} hashes`);
+eachPage('every CSP hash matches inline code on that page (no dead hashes)', (p) => {
+  const csp = parseCsp(cspOf(p));
+  const own = new Set([...inlineScripts(p), ...p.q('style')].map((s) => `'${sha256(s.children[0]?.text ?? '')}'`));
+  const dead = [...csp['script-src'], ...csp['style-src']].filter((h) => h.startsWith("'sha256-") && !own.has(h));
+  assert.deepEqual(dead, []);
 });
 
 eachPage('no style="" attributes anywhere (style-src has no unsafe-inline)', (p) => {
