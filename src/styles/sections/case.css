@@ -160,7 +160,7 @@
   .vn-case-outcomes li::before {
     content: counter(o, decimal-leading-zero);
     padding-top: .5em;
-        font: 500 .75rem / 1 var(--vn-font-mono);
+    font: 500 .75rem / 1 var(--vn-font-mono);
     color: var(--vn-signal-ink);
   }
 

@@ -129,7 +129,7 @@ const caseBase = locale === 'en' ? '/en/projects' : '/projetos';
 
           <section class="vn-case-chapter" data-cursor-zone="read">
             <h2 class="vn-type-h3" data-enter="mask"><Words text={c.caseUi.outcomesTitle} /></h2>
-            <ol class="vn-case-outcomes" data-stagger>
+            <ol class="vn-case-outcomes" role="list" data-stagger>
               {project.outcomes.map((out) => (
                 <li class="vn-type-lead" data-enter="right">{out}</li>
               ))}

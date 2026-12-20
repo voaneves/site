@@ -58,7 +58,7 @@
 }
 
 /* Numbers: pointer spotlight layer of the impact cards (--mx/--my are written by hover-fx.ts). */
-.vn-impact-card { background: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--vn-signal, #ff4d00) 16%, transparent), transparent 70%), var(--vn-ref-ink-925); }
+.vn-impact-card { background: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--vn-signal) 16%, transparent), transparent 70%), var(--vn-ref-ink-925); }
 
 /* Marquee: pause under the pointer (the .is-paused toggle stays inline in expertise.css). */
 .vn-marquee-stack:hover .vn-marquee__track { animation-play-state: paused; }
