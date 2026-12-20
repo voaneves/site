@@ -44,7 +44,7 @@
      focus with a pointer (late/hover.css), as the row scrolls in on a touch screen. Touch with reduced motion keeps the
      colour. No scroll timeline: the wash ends at once, in colour. */
   @media (hover: hover), (prefers-reduced-motion: no-preference) {
-    .vn-project-row__media::before, .vn-project-row__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .vn-project-row__media::before, .vn-project-row__media::after { content: ""; position: absolute; inset: -1px; z-index: 1; pointer-events: none; }
     .vn-project-row__media::before { background: #777; mix-blend-mode: saturation; clip-path: inset(0); }
     .vn-project-row__media::after { border-inline-end: 2px solid var(--vn-signal); translate: -100% 0; }
   }
@@ -54,7 +54,7 @@
     .vn-project-row__media::before, .vn-project-row__media::after { animation-timeline: view(); animation-range: entry 90% cover 55%; }
   }
   @keyframes vn-tint { to { clip-path: inset(0 0 0 100%); } }
-  @keyframes vn-line { to { translate: 0; } }
+  @keyframes vn-line { to { translate: 2px 0; } }
 
   .vn-project-row__text {
     display: grid;

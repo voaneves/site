@@ -4226,3 +4226,16 @@ load: the idle machine holds 38 to 52 fps on the throttled phone, inside the exi
 | 4 | A dead band above Jornada | Top padding `clamp(var(--vn-layout-pad-y-min), 6vw, 88px)`. `sections/journey.css` |
 | 5 | Four hero chips crowded the portrait | Two chips, diagonal: `ENGENHEIRO · UNICAMP` and `4× 1º LUGAR · BOOTCAMPS`. `data/portfolio.ts`, `sections/hero.css`, `fx/open.css` |
 | 6 | Thumbnails were only in colour on a touch screen, and on desktop only after the first interaction | The ink rest and the red line moved from the late sheet into `sections/projects.css`; on touch with motion allowed a view timeline washes the colour in as the row scrolls in. Touch with reduced motion stays in colour. `sections/projects.css`, `late/hover.css` |
+
+### Fourth round (2026-12)
+
+The fourth blind critic ranked six items. Four are changes; two were measured and need none.
+
+| # | Finding | Change |
+|---|---|---|
+| 1 | Desktop scroll at 33 fps | Measured again on an idle machine: 57 to 59 fps. The 33 came from a cold start (shader cache, first paint of every section). No change. |
+| 2 | A red edge and a colour ring around the thumbnails at rest | The grey veil and the red line now overhang the frame by 1 px (`inset: -1px`), and the line ends past the right edge (`translate: 2px 0`) instead of resting on it. `sections/projects.css`, `late/hover.css` |
+| 3 | Labels baked into the screenshots (`MTE.ORG.BR / DRUPAL`) | The top-left label of the seven screenshots, 1600 and 800 px, is painted out with the colour of the strip beside it. `public/assets/img/port/*.webp` |
+| 4 | The coordinate language stopped after the hero | From 48em up, each section eyebrow runs a hairline to its own `Y 0100` ... `Y 0700` stamp, in the format of the hero readout. A CSS counter numbers the sections, so the markup is unchanged. Contato is left out: its eyebrow shares a row with the availability pill. `sections/motion.css` |
+| 5 | The italic N of the hero title overhung the 20 px gutter on a phone | `padding-inline-start: 0.06em` on the accent line. `sections/hero.css` |
+| 6 | Progress bar and side indicator under reduced motion | Checked: the progress bar is a direct read of the scroll position (no transition, no easing), and the side rail only loads under `prefers-reduced-motion: no-preference`. No change. |
