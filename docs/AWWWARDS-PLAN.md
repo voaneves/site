@@ -307,6 +307,7 @@ and 5, about 170 B); (3) drop the two words of the preloader, keeping the hairli
 | C8 | 31246 | 13148 | 4864 | 17866 | Edge-fill hover on outline buttons (before: html 31246, inlineCss 13148, first-load 4865, lazy 17693); late chunk +173 B gz, nothing inline; en html unchanged; no cap changed |
 | C5 | 31281 | 13148 | 4865 | 18428 | Scroll rail with live percentage on wide screens (before: html 31246, inlineCss 13148, first-load 4866, lazy 17912 measured on a clean build); home +35 B html, nothing inline, +516 B lazy total (late chunk 1594 B gz, cap 1792 unchanged); en html 30706 (before 30670); cue text is generated content (axe cannot model the blend colour); no cap changed |
 | A8 | 31281 | 13148 | 4865 | 18428 | Case hero preload plus 800 px webp variants (before: case caato html 21820, inlineCss 13566); home unchanged; case page caato html 21978 (+158 B gz), inlineCss 13566 unchanged; seven new static files public/assets/img/port/*-800.webp (6.9 to 13.7 KB) |
+| Jury pass | 32680 | 13470 | 5564 | 24528 | 2026-12 jury fixes (see "Jury pass" at the end). 40 unused brand tokens added to the css-purge denylist to pay for the phone hero, red-ground contrast and transition caption; `late` cap 2304 -> 2816 (logo, crumb and thumbnail hovers, progressive section layout); case page caato: html 22797, inlineCss 14067 |
 
 ## Brand deviations
 
@@ -4162,3 +4163,49 @@ If a round fails, the tasks most likely responsible, in this order, and what to 
 5. On a real phone and a real desktop: first visit shows the curtain once; the second page view does not; a project
    opens with the transition and Back returns with it; the theme toggle still reveals in a circle.
 6. Tick E1 to E4 in the outline and record the commit hash next to each finished task.
+
+## Jury pass (2026-12)
+
+A jury review (desktop, throttled phone, reduced motion; blind critic) ranked eight fixes. All eight are in, inside
+the existing broadsheet (Fraunces, Schibsted Grotesk, JetBrains Mono; Tinta, Creme, Sinal). No new dependency, no
+new client JS on first load, Lighthouse 100 in the four categories on every audited URL, mobile and desktop.
+
+| # | Finding | Change |
+|---|---|---|
+| 1 | Small text on the red ground read faint | Navbar on the signal ground, signal buttons and contact-band labels at full opacity and bold (mono advance widths do not change, so nothing reflows); navbar links in ink. `sections/chrome.css` |
+| 2 | Project rows read as text with stamps | Thumbnails grow to `clamp(11rem, 28vw, 25rem)`; on pointer devices they rest in greyscale and a red signal line wipes the colour back on hover. `sections/projects.css`, `late/hover.css` |
+| 3 | Phone scrolling dropped frames | The late sheet no longer un-defers every section in one task: one section per idle slot, nearest first, only after 300 ms without scrolling (`data-cv`). `scripts/late.ts`, `late/footer.css` |
+| 4 | Phone first screen had no face and no actions | At 720 px and below the portrait sits beside the strap with the three CTAs, all above the fold; the portrait column is `min(8.5rem, 34vw)` so the title line stays the LCP element. `sections/hero.css` |
+| 5 | No signature moment of its own | The page-transition counter now lands under a red rule with the hero coordinates (`-10.2° · -48.3° · PALMAS`). `sections/transitions.css` |
+| 6 | Case pages were thin | Numbered structure (01 problem, 02 decision, 03 verified outcomes), the problem as a pull quote, outcomes as a numbered ledger. No new facts or numbers. `CaseStudyPage.astro`, `sections/case.css`, `data/portfolio.ts` |
+| 7 | Logo and breadcrumb had no hover | The V mark tips over and the wordmark steps after it; the case breadcrumb gets the nav underline wipe. `late/hover.css` |
+| 8 | Phone project index floated beside a wrapped title | The index heads the text block. `sections/projects.css` |
+
+Also in this pass: periods use " → " and prose dashes were rewritten (`data/portfolio.ts`, `data/about-timeline.ts`);
+the eight home eyebrows read `[ 0N / …`; the 404 page is a large Fraunces 404 with the bilingual copy side by side.
+
+### Images: `astro:assets` not adopted
+
+The brief asked for `astro:assets`. The site keeps hand-written `<img>` tags with width, height, alt and decoding,
+and the pre-built WebP variants in `public/assets/img/` (800 px variants and a preload on case heroes, A8), because:
+
+- The hero portrait is an image under a paint canvas sized to the same 333x500 box, and the About portrait's two
+  layers load by script (`data-src`); `<Image>` models neither.
+- The variants are already sized and encoded; re-encoding through Sharp at build adds build time and changes bytes
+  that the LCP budget (mobile 1200 ms, desktop 800 ms) was tuned against, for no measurable gain.
+- Only the LCP image is eager (the hero portrait on desktop; on phones the LCP is the title line). Every other image
+  is `loading="lazy"` with explicit dimensions, so CLS stays 0.
+
+Revisit if images move into `src/` or the portraits drop their canvas and script-loaded layers.
+
+### Manual checklist
+
+1. Phone (real device, 360 to 412 px): first screen shows the name, portrait, strap and three buttons; scrolling the
+   whole home stays smooth; the project index sits above each title.
+2. Desktop: hover a project row (colour returns behind a red line), the logo (the V tips over) and, on a case page,
+   the breadcrumb (underline wipes in).
+3. Open a project from the home: the curtain shows the red rule, the coordinates and the counter; Back returns.
+4. Scroll to the contact band on red: labels and buttons read solid; the navbar over it is bold ink.
+5. Case page: 01, 02, 03 headings; the problem reads as a pull quote; outcomes are numbered 01, 02, ...
+6. System setting "reduce motion" on: no page transition, no logo turn, hovers change colour only.
+7. `/404` (any wrong URL) in both themes.

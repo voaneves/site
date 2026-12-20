@@ -23,7 +23,7 @@ for (const { route, sections } of CASES) {
           };
         });
         expect(info.bracketsExposed).toBe(false);
-        expect(info.hiddenText[0]).toMatch(/^\[ 0\d — $/);
+        expect(info.hiddenText[0]).toMatch(/^\[ 0\d \/ $/);
         expect(info.hiddenText[1]).toBe(' ]');
         expect(info.exposed.length).toBeGreaterThan(2);
         expect(info.exposed).not.toMatch(/\d\d\s*·/);
@@ -88,7 +88,7 @@ for (const route of ['/', '/en/']) {
         clone.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
         return { hidden, exposed: (clone.textContent ?? '').trim() };
       });
-      expect(info.hidden).toEqual([`[ ${num} — `, ' ]']);
+      expect(info.hidden).toEqual([`[ ${num} / `, ' ]']);
       expect(info.exposed.length).toBeGreaterThan(2);
       expect(info.exposed).not.toMatch(/[\[\]]|\d\d\s*·/);
       await expect(page.locator(`#${id} .vn-type-tag.vn-sec-tag`)).toHaveCount(0);
@@ -186,7 +186,7 @@ for (const route of ['/', '/en/']) {
       return {
         hidden: a.getAttribute('aria-hidden'), w: r.width / s.width, ratio: r.height / r.width,
         before: getComputedStyle(document.querySelector('#numeros')!, '::before').content,
-        label: a.querySelector('textPath')!.textContent, tag: eb.textContent!.replace(/[\[\]—\d\s]+/g, ' ').trim(),
+        label: a.querySelector('textPath')!.textContent, tag: eb.textContent!.replace(/[\[\]\/\d\s]+/g, ' ').trim(),
       };
     });
     expect(m.hidden).toBe('true');

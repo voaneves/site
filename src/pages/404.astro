@@ -7,20 +7,81 @@ const en = UI.en;
 ---
 
 <Base locale="pt-br" title={pt.notFoundMetaTitle} description={`${pt.notFoundMetaDesc} / ${en.notFoundMetaDesc}`}>
-  <section class="vn-section" data-cursor-zone="ring">
-    <div class="vn-container vn-measure">
-      <p class="vn-type-tag vn-beat" data-fx="scramble">404</p>
-      <h1 class="vn-type-h1 vn-beat">{pt.notFoundTitle}</h1>
-      <p class="vn-type-lead vn-beat">{pt.notFoundLead}</p>
-      <div class="vn-site-hero__actions">
-        <a class="vn-btn vn-btn--primary vn-btn--md" href="/">{pt.backHome}</a>
-      </div>
-      <div lang="en">
-        <p class="vn-type-lead vn-beat">{en.notFoundTitle} {en.notFoundLead}</p>
-        <div class="vn-site-hero__actions">
+  <section class="vn-section nf" data-cursor-zone="ring">
+    <div class="vn-container">
+      <p class="vn-type-tag vn-beat"><span aria-hidden="true">[ </span><span data-fx="scramble">404</span><span aria-hidden="true"> ]</span></p>
+      <p class="nf__num vn-beat" aria-hidden="true">404<span class="nf__dot"></span></p>
+      <div class="nf__cols vn-beat">
+        <div class="nf__col">
+          <p class="vn-type-label vn-muted nf__lang">PT</p>
+          <h1 class="vn-type-h3">{pt.notFoundTitle}</h1>
+          <p class="vn-type-lead">{pt.notFoundLead}</p>
+          <a class="vn-btn vn-btn--primary vn-btn--md" href="/">{pt.backHome}</a>
+        </div>
+        <div class="nf__col" lang="en">
+          <p class="vn-type-label vn-muted nf__lang">EN</p>
+          <h2 class="vn-type-h3">{en.notFoundTitle}</h2>
+          <p class="vn-type-lead">{en.notFoundLead}</p>
           <a class="vn-btn vn-btn--secondary vn-btn--md" href="/en/">{en.backHome}</a>
         </div>
       </div>
     </div>
   </section>
 </Base>
+
+<style>
+  /* Broadsheet 404: the number set like the hero name, then one column per language, split by a hairline. */
+  .nf__num {
+    font-family: var(--vn-font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-variation-settings: "opsz" 144, "WONK" 1;
+    font-size: clamp(7rem, 34vw, 30rem);
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    margin-block: var(--vn-space-6) var(--vn-space-8);
+  }
+
+  .nf__dot {
+    display: inline-block;
+    width: 0.13em;
+    height: 0.13em;
+    margin-inline-start: 0.05em;
+    border-radius: var(--vn-radius-round);
+    background: var(--vn-ref-red-450);
+  }
+
+  .nf__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    border-block-start: 1px solid var(--vn-line);
+  }
+
+  .nf__col {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--vn-space-4);
+    padding-block: var(--vn-space-6) var(--vn-space-8);
+  }
+
+  .nf__col + .nf__col {
+    border-block-start: 1px solid var(--vn-line);
+  }
+
+  @media (min-width: 45rem) {
+    .nf__col {
+      padding-inline-end: var(--vn-space-8);
+    }
+
+    .nf__col + .nf__col {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--vn-line);
+      padding-inline: var(--vn-space-8) 0;
+    }
+  }
+
+  .nf__col :is(h1, h2, p) {
+    margin: 0;
+  }
+</style>

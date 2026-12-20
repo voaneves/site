@@ -10,9 +10,9 @@ export interface AboutTimelineItem {
 
 const DIO = 'DIO';
 /** Separator shown between two dates of a period. */
-const SEP = ' — ';
-/** Separators accepted when reading a period: em/en dash or hyphen, surrounded by spaces. */
-const SEP_RE = /\s+[—–-]\s+/;
+const SEP = ' → ';
+/** Separators accepted when reading a period: arrow, em/en dash or hyphen, surrounded by spaces. */
+const SEP_RE = /\s+[→—–-]\s+/;
 
 const journeyItem = (c: PortfolioContent, id: string): JourneyItem => {
   const item = c.journey.items.find((i) => i.id === id);
@@ -62,7 +62,8 @@ export function aboutTimeline(c: PortfolioContent): AboutTimelineItem[] {
       role: aleto.role,
       period: aleto.period,
       current: aleto.current,
-      sub: aleto.highlights.slice(0, 2),
+      // the highlights already show in the journey section; repeating them here reads as filler
+      sub: [aleto.location],
     },
     {
       org: uge.company,

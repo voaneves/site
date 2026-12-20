@@ -79,6 +79,8 @@
     }
 
     .vn-vt-count::after { content: counter(n); }
+    /* The hero's coordinates ride the curtain: the counter lands in Palmas, under a signal rule. */
+    .vn-vt-count::before { content: "-10.2° · -48.3° · PALMAS"; display: block; margin-bottom: .5rem; padding-top: .75rem; border-top: 3px solid #f50000; font: 500 .75rem / 1 var(--vn-font-mono); letter-spacing: .2em; }
 
     :root:active-view-transition-type(nav)::view-transition-new(vn-count) {
       animation: vn-count-o 1.55s linear both;

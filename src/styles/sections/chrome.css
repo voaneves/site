@@ -66,6 +66,18 @@
     background: currentColor;
   }
 
+  /* Ink on the red reads 4.6:1, but 12px semibold mono looks faint there: full opacity and bold
+     (mono advance widths do not change with weight, so nothing reflows when the ground flips). */
+  .vn-navbar[data-ground="signal"] :is(.vn-navbar__link, .vn-btn--ghost),
+  .vn-btn--signal,
+  .vn-contact-band :is(.vn-eyebrow, .vn-type-label, .vn-type-tag, .vn-btn--secondary) {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .vn-navbar[data-ground="signal"] .vn-navbar__link { color: var(--vn-ink); }
+  .vn-contact-band :is(.vn-contact-sub, .vn-contact-note) { font-weight: 500; }
+
   .vn-navbar__link.is-active::after {
     transform: scaleX(1);
   }

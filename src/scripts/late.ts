@@ -16,11 +16,38 @@ export function init(): void {
     const sh = new CSSStyleSheet();
     sh.replaceSync(`@layer site{:root{--vn-late:1}${hover}${rail}${footer}}`);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sh];
-    document.documentElement.dataset.late = ''; // ready flag: tests wait on it
+    undefer();
   } catch {
     /* no constructable stylesheets: the page keeps its inline styles */
   }
   clock();
+}
+
+// Deferred sections get laid out at their real size one per idle slot, nearest first (footer.css keys on data-cv):
+// doing all of them in the adoption task was a 250 ms frame on a throttled phone, mid first scroll.
+function undefer(): void {
+  const onScroll = () => { moved = performance.now(); };
+  const done = () => {
+    removeEventListener('scroll', onScroll);
+    document.documentElement.dataset.late = ''; // ready flag: tests wait on it
+  };
+  // Sections wholly above the viewport stay `auto`: resizing them would shift the page where scroll anchoring is missing (Safari).
+  const secs = [...document.querySelectorAll<HTMLElement>('#quem-sou, #numeros, #expertise, #jornada, #projetos, #servicos, #perguntas, #contato')]
+    .filter((s) => s.offsetTop + s.offsetHeight > scrollY);
+  const y = scrollY + innerHeight / 2;
+  secs.sort((a, b) => Math.abs(a.offsetTop - y) - Math.abs(b.offsetTop - y));
+  // A section's first real layout costs ~60 ms on a slow phone: only spend it while the page is not scrolling.
+  let moved = performance.now(); // the engaging gesture may itself be a scroll
+  addEventListener('scroll', onScroll, { passive: true });
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 16));
+  const step = () => {
+    if (performance.now() - moved < 300) return void setTimeout(step, 300);
+    const s = secs.shift();
+    if (!s) return done();
+    s.dataset.cv = '';
+    idle(step);
+  };
+  idle(step);
 }
 
 // D1: Palmas local time in the footer (the static "UTC−3" stays if the time zone is unknown).

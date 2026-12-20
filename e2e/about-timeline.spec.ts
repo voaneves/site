@@ -7,18 +7,18 @@ const LOCALES = [
     name: 'pt',
     url: '/',
     items: [
-      { org: 'ALETO', period: 'Mar 2026 — Atual' },
-      { org: 'SEBRAE Tocantins', period: 'Set 2022 — Mar 2026' },
-      { org: 'DIO', period: '2023 — 2025' },
+      { org: 'ALETO', period: 'Mar 2026 → Atual' },
+      { org: 'SEBRAE Tocantins', period: 'Set 2022 → Mar 2026' },
+      { org: 'DIO', period: '2023 → 2025' },
     ],
   },
   {
     name: 'en',
     url: '/en/',
     items: [
-      { org: 'ALETO', period: 'Mar 2026 — Present' },
-      { org: 'SEBRAE Tocantins', period: 'Sep 2022 — Mar 2026' },
-      { org: 'DIO', period: '2023 — 2025' },
+      { org: 'ALETO', period: 'Mar 2026 → Present' },
+      { org: 'SEBRAE Tocantins', period: 'Sep 2022 → Mar 2026' },
+      { org: 'DIO', period: '2023 → 2025' },
     ],
   },
 ];
