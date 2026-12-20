@@ -47,7 +47,7 @@
   .vn-pillar-card {
     display: grid;
     gap: var(--vn-space-4);
-    align-content: start;
+    grid-template-rows: auto 1fr;
     padding: var(--vn-space-6);
     border-radius: var(--vn-radius-lg);
     border: 1px solid var(--vn-line);
@@ -64,11 +64,23 @@
     padding-block: 4px;
     border-radius: 16px;
     letter-spacing: 0.08em;
+    counter-increment: n;
+  }
+
+  /* The card closes on a ledger line: a hairline runs to its chip count, so short lists end in a total, not a gap. */
+  .vn-pillar-card { counter-reset: n; }
+  .vn-pillar-card::after {
+    content: counter(n, decimal-leading-zero) / "";
+    font: .8125rem / 1 var(--vn-font-mono);
+    color: var(--vn-text-muted);
+    text-align: end;
+    background: linear-gradient(var(--vn-line), var(--vn-line)) 0 50% / calc(100% - 4ch) 1px no-repeat;
   }
 
   .vn-chip-list {
     display: flex;
     flex-wrap: wrap;
+    align-content: start;
     gap: var(--vn-space-2);
   }
 

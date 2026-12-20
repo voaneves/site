@@ -51,7 +51,7 @@
   @media (hover: none) and (prefers-reduced-motion: no-preference) {
     .vn-project-row__media::before { animation: vn-tint linear both; }
     .vn-project-row__media::after { animation: vn-line linear both; }
-    .vn-project-row__media::before, .vn-project-row__media::after { animation-timeline: view(); animation-range: entry 90% cover 55%; }
+    .vn-project-row__media::before, .vn-project-row__media::after { animation-timeline: view(); animation-range: entry 40% entry 100%; }
   }
   @keyframes vn-tint { to { clip-path: inset(0 0 0 100%); } }
   @keyframes vn-line { to { translate: 2px 0; } }

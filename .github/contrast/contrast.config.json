@@ -86,12 +86,6 @@
       "name": "ground c focus ring"
     },
     {
-      "fg": "ground.c.tag",
-      "bg": "ground.c.bg",
-      "level": "AA",
-      "name": "dark section tag"
-    },
-    {
       "fg": "card.fg",
       "bg": "card.bg",
       "level": "AA",
