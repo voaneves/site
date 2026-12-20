@@ -117,6 +117,8 @@
     align-items: start;
   }
 
+  .vn-case-grid > * { min-width: 0; }
+
   .vn-case-aside {
     display: grid;
     gap: var(--vn-space-6);
@@ -130,6 +132,18 @@
   .vn-case-chapter {
     display: grid;
     gap: var(--vn-space-3);
+  }
+
+  /* Chapters carry the home's section HUD: a hairline runs to the chapter's Y stamp. */
+  .vn-case-prose { counter-reset: vn-c; }
+  .vn-case-chapter { counter-increment: vn-c; }
+  .vn-case-chapter::before {
+    content: "Y " counter(vn-c, decimal-leading-zero) "00" / "";
+    font: .8125rem / 1 var(--vn-font-mono);
+    letter-spacing: .08em;
+    color: var(--vn-text-muted);
+    text-align: end;
+    background: linear-gradient(var(--vn-line), var(--vn-line)) 0 50% / calc(100% - 8ch) 1px no-repeat;
   }
 
   /* The problem reads as a pull quote; the outcomes as a numbered ledger. */

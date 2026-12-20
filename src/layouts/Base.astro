@@ -209,19 +209,8 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   {graphs.map((entry) => (
     <script type="application/ld+json" set:html={JSON.stringify(entry)} />
   ))}
-  <script is:inline>
-    (() => {
-      document.documentElement.classList.add('js');
-      let s = null;
-      try {
-        s = localStorage.getItem('vn-theme');
-        if (localStorage.getItem('vn-fonts') === '1') document.documentElement.classList.add('vn-fonts');
-      } catch {}
-      const m = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = m;
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', m === 'dark' ? '#0a0a0a' : '#fdfbf6');
-    })();
-  </script>
+  {/* Theme before first paint; kept minified, since it ships inline on every page. */}
+  <script is:inline>(()=>{const d=document.documentElement;d.classList.add('js');let s=null;try{s=localStorage.getItem('vn-theme');if(localStorage.getItem('vn-fonts')==='1')d.classList.add('vn-fonts')}catch{}const m=s==='light'||s==='dark'?s:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.dataset.theme=m;document.querySelector('meta[name=theme-color]')?.setAttribute('content',m==='dark'?'#0a0a0a':'#fdfbf6')})()</script>
   {cfBeaconToken && (
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeaconToken })} />
   )}

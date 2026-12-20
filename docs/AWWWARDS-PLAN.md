@@ -47,7 +47,10 @@ Read these once; each spec refers to them by number (R1 to R14).
   those files); they are adopted after the inline sheet, so on equal specificity they win over inline rules, and
   between the late sheet and the fx sheet the order is not deterministic: never set the same property on the same
   element from both. Two sheets are unlayered and beat every layered rule: the theme-toggle sheet in
-  `src/scripts/theme.ts` (`VT_CSS`) and the cursor sheet in `src/scripts/cursor.ts`.
+  `src/scripts/theme.ts` (`VT_CSS`) and the cursor sheet in `src/scripts/cursor.ts`. A third,
+  `src/styles/sections/beat.css`, is unlayered for a different reason: a sheet imported from a page's frontmatter is
+  emitted before the layout's `site.css`, so an `@layer site` block in it would register `site` ahead of the `vn.*`
+  layers and sink every site rule on that page below the brand. Page-level sheets stay unlayered.
 - **R3. One `animation` per element.** A second `animation` (or `animation-name`) declaration that wins the cascade
   replaces the first; it does not add to it. A sheet adopted on idle can therefore cut an intro that started at first
   paint. Before animating an element, search for existing animations on it:
@@ -4239,3 +4242,16 @@ The fourth blind critic ranked six items. Four are changes; two were measured an
 | 4 | The coordinate language stopped after the hero | From 48em up, each section eyebrow runs a hairline to its own `Y 0100` ... `Y 0700` stamp, in the format of the hero readout. A CSS counter numbers the sections, so the markup is unchanged. Contato is left out: its eyebrow shares a row with the availability pill. `sections/motion.css` |
 | 5 | The italic N of the hero title overhung the 20 px gutter on a phone | `padding-inline-start: 0.06em` on the accent line. `sections/hero.css` |
 | 6 | Progress bar and side indicator under reduced motion | Checked: the progress bar is a direct read of the scroll position (no transition, no easing), and the side rail only loads under `prefers-reduced-motion: no-preference`. No change. |
+
+### Fifth round (2026-12)
+
+The fifth blind critic ranked seven items. Three are changes; the rest are measured, documented or left for a later round.
+
+| # | Finding | Change |
+|---|---|---|
+| 1 | The coordinate language stopped at the home page | Case-study chapters run the same hairline to a `Y 0100` ... `Y 0300` stamp, at every width; a CSS counter numbers them. `sections/case.css` |
+| 2 | A phone tile caught half-washed while it sits in view | On touch screens the wash now runs while the tile enters (`entry 40%` to `entry 100%`), so a tile that is fully on screen is always in colour. `sections/projects.css` |
+| 3 | 36 colour pairs for review | The same decorative list as the fourth round (mono labels over photos and gradients, checked by hand). No change. |
+| 7 | Skill cards end in uneven dead space | Each card closes on a ledger line: a hairline to its chip count (a CSS counter), pinned to the card's foot. `sections/expertise.css` |
+
+Budget: the home HTML sits at its 32 KiB cap, so the bytes came from the home's own payload: the theme script is minified in the source (`layouts/Base.astro`), the unused `.vn-sec-tag-dark` rule is gone, the `.vn-beat` entrance moved to `sections/beat.css` (imported by the privacy and 404 pages only, and unlayered, see R2), and `.vn-case-grid > *` moved to `sections/case.css`. Items 4 (phone hero coordinate line), 5 (phone settle time) and 6 (a transition on case-to-list links) cost home bytes or client JS and stay open.
