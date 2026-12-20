@@ -62,6 +62,8 @@ const homePrefix = locale === 'en' ? '/en/' : '/';
 const privacyHref = locale === 'en' ? '/en/privacy/' : '/privacidade/';
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isHome = normalizedPath === '/' || normalizedPath === '/en/';
+// The rail's section index (late/rail.css): each home section's short name, as its eyebrow tag reads before any " & ".
+const railNames = [c.about, c.numbers, c.expertise, c.journey, c.projects, c.services, c.faq, c.contact].map((s) => s.tag.split(' · ')[1].split(' & ')[0]);
 const navTarget = (hash: string) => (isHome ? `#${hash}` : `${homePrefix}#${hash}`);
 
 const navLinks = [
@@ -221,7 +223,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <div class="vn-rail" aria-hidden="true" hidden>
       <span class="vn-rail__n"></span>
       <span class="vn-rail__line"><i></i></span>
-      <span class="vn-rail__cue"></span>
+      <span class="vn-rail__cue"><b></b>{railNames.map((n) => <b>{n}</b>)}</span>
     </div>
   )}
   <div class="vn-scroll-progress" id="vn-scroll-progress" aria-hidden="true"></div>

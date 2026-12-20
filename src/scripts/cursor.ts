@@ -42,7 +42,7 @@ function init(): void {
 
   document.body.insertAdjacentHTML(
     'beforeend',
-    '<div class="vn-cursor" aria-hidden="true" data-state="hidden"><i class="vn-cursor__dot"></i><div class="vn-cursor__media"><img alt=""></div><div class="vn-cursor__pill"><b></b><div><span></span></div></div></div>',
+    '<div id="cursor" class="vn-cursor is-ready" aria-hidden="true" data-state="hidden"><i class="vn-cursor__dot"></i><div class="vn-cursor__media"><img alt=""></div><div class="vn-cursor__pill"><b></b><div><span></span></div></div></div>',
   );
   const root = document.body.lastElementChild as HTMLElement;
   const [dot, media, pill] = [...root.children] as HTMLElement[];

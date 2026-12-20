@@ -42,6 +42,7 @@ interface WarpItem {
   box: DOMRect; // the clipping frame (the image's parent)
   rect: DOMRect; // the image itself, transforms included
   r: number; // the frame's corner radius in CSS px
+  cover: Element | null; // the home row's type cover over the shot (projects-cover.css)
 }
 interface Renderer {
   resize(): void;
@@ -345,6 +346,7 @@ function webgl(canvas: HTMLCanvasElement): Renderer | null {
 
   const onLost = (e: Event) => {
     e.preventDefault();
+    document.documentElement.classList.remove('gl-on');
     off();
   };
   canvas.addEventListener('webglcontextlost', onLost);
@@ -482,7 +484,7 @@ function measure() {
   for (const img of document.querySelectorAll<HTMLImageElement>(WARP_SEL)) {
     const frame = img.parentElement!;
     const rad = parseFloat(getComputedStyle(frame).borderTopLeftRadius);
-    warpCache.push({ img, box: frame.getBoundingClientRect(), rect: img.getBoundingClientRect(), r: rad > 0 ? rad : 0 });
+    warpCache.push({ img, box: frame.getBoundingClientRect(), rect: img.getBoundingClientRect(), r: rad > 0 ? rad : 0, cover: img.nextElementSibling?.matches('.vn-project-cover') ? img.nextElementSibling : null });
   }
 }
 const remeasure = (ms: number) => {
@@ -502,6 +504,8 @@ function warpItems(now: number): WarpItem[] {
   for (const it of warpCache) {
     const box = it.box;
     if (px < box.left - 160 || px > box.right + 160 || py < box.top - 160 || py > box.bottom + 160) continue;
+    // a shot still under its cover stays hidden: warp it only once late/hover.css has wiped the cover fully off
+    if (it.cover && !getComputedStyle(it.cover).clipPath.includes('100%')) continue;
     out.push(it);
     if (out.length === 3) break;
   }
@@ -648,6 +652,7 @@ function start() {
   const force2d = dbg && location.search.includes('vn-trail=2d');
   let c = makeCanvas();
   r = force2d ? null : webgl(c);
+  if (r) document.documentElement.classList.add('gl-on'); // the common "WebGL is live" hook (audits read it)
   flag('__vnTrailMode', r ? (r.warp ? 'webgl' : 'webgl-lite') : '2d');
   if (!r) {
     c = makeCanvas(); // a canvas that tried WebGL cannot hand out a 2D context

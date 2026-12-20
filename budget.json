@@ -3,7 +3,7 @@
   "inlineCssGzMaxBytes": 14336,
   "inlineCssGzWarnBytes": 13312,
   "firstLoadJsGzMaxBytes": 8192,
-  "lazyJsGzMaxBytes": 24832,
+  "lazyJsGzMaxBytes": 25344,
   "lazyChunks": {
     "cursor": 3150,
     "cursor-trail": 6144,
@@ -12,7 +12,7 @@
     "signal-field": 1792,
     "hero-fx": 3584,
     "scroll-fx": 4352,
-    "late": 3072,
+    "late": 3328,
     "count": 1024,
     "journey": 1792,
     "smooth": 1024

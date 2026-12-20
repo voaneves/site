@@ -1,0 +1,28 @@
+/* Home only (imported by components/home/Projects.astro), unlayered like journey-reserve.css (a component import is
+   emitted before the layout's sheet). Each project row leads with its first case metric set as a type cover, ground and
+   ink swapped from the section's. It sets no clip-path: late/hover.css (layered) wipes the cover off the real
+   screenshot behind it, on hover or keyboard focus, as the red signal line crosses (sections/projects.css). */
+.vn-project-row__media { container-type: inline-size; }
+.vn-project-cover {
+  position: absolute;
+  inset: -1px; /* over the frame's hairline too, or the shot's colour rims the cover */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6cqi 7cqi 5cqi;
+  background: var(--g-fg);
+  color: var(--g-bg);
+}
+.vn-project-cover__cap { max-width: 24ch; color: inherit; font-size: 12px; }
+.vn-project-cover__fig {
+  font-family: var(--vn-type-display-family);
+  font-weight: var(--vn-type-display-weight);
+  font-size: 18cqi;
+  line-height: .8;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+/* The arrow in red, the shade picked for the swapped ground: the bright red on ink, the deep red on cream. */
+.vn-project-cover__to { color: light-dark(var(--vn-ref-red-450), var(--vn-ref-red-800)); }
+@container (max-width: 15rem) { .vn-project-cover__cap { display: none; } }

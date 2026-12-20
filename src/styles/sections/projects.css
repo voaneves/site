@@ -40,21 +40,10 @@
     object-fit: cover;
   }
 
-  /* Project shots rest in ink, like the hero portrait, and a red signal line leaves the colour behind it: on hover or
-     focus with a pointer (late/hover.css), as the row scrolls in on a touch screen. Touch with reduced motion keeps the
-     colour. No scroll timeline: the wash ends at once, in colour. */
-  @media (hover: hover), (prefers-reduced-motion: no-preference) {
-    .vn-project-row__media::before, .vn-project-row__media::after { content: ""; position: absolute; inset: -1px; z-index: 1; pointer-events: none; }
-    .vn-project-row__media::before { background: #777; mix-blend-mode: saturation; clip-path: inset(0); }
-    .vn-project-row__media::after { border-inline-end: 2px solid var(--vn-signal); translate: -100% 0; }
+  /* The red signal line that crosses a project cover as late/hover.css wipes it off the shot (projects-cover.css). */
+  @media (hover: hover) {
+    .vn-project-row__media::after { content: ""; position: absolute; inset: -1px; z-index: 2; pointer-events: none; border-inline-end: 2px solid var(--vn-signal); translate: -100% 0; }
   }
-  @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    .vn-project-row__media::before { animation: vn-tint linear both; }
-    .vn-project-row__media::after { animation: vn-line linear both; }
-    .vn-project-row__media::before, .vn-project-row__media::after { animation-timeline: view(); animation-range: entry 40% entry 100%; }
-  }
-  @keyframes vn-tint { to { clip-path: inset(0 0 0 100%); } }
-  @keyframes vn-line { to { translate: 2px 0; } }
 
   .vn-project-row__text {
     display: grid;
