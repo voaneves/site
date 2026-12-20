@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { engage } from './lib/site';
+import { engage, lateDone } from './lib/site';
 
 // C3: pinned horizontal Jornada (desktop, fine pointer, scroll timelines). Carousel mode: journey.spec.ts.
 // The motion sheet starts on the first interaction (A12), so each page is engaged before waiting for it.
@@ -144,7 +144,7 @@ test.describe('journey pinned', () => {
 
   test('the scroll rail steps aside while the chapter is pinned and returns after it', async ({ page }) => {
     await ready(page);
-    await page.waitForFunction(() => 'late' in document.documentElement.dataset);
+    await lateDone(page);
     const vis = () => page.evaluate(() => getComputedStyle(document.querySelector('.vn-rail')!).visibility);
     await at(page, 0.5);
     await expect.poll(vis).toBe('hidden');

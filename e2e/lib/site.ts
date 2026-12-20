@@ -93,6 +93,14 @@ export async function engage(page: Page): Promise<void> {
   await page.keyboard.press('Shift');
 }
 
+/** The late sheet is adopted (--vn-late) and every deferred home section has had its real layout (data-cv). */
+/** Self-contained so it can run in the page: page.evaluate(isLate) or inside a waitForFunction. */
+export const isLate = (): boolean => getComputedStyle(document.documentElement).getPropertyValue('--vn-late').trim() === '1' &&
+  !document.querySelector(':is(#quem-sou,#numeros,#expertise,#jornada,#projetos,#servicos,#perguntas,#contato):not([data-cv])');
+export async function lateDone(page: Page): Promise<void> {
+  await page.waitForFunction(isLate);
+}
+
 /** content-visibility sections above can resize while scrolling in: wait until the element stops moving. */
 export async function settle(page: Page, track: Locator): Promise<void> {
   await track.scrollIntoViewIfNeeded();

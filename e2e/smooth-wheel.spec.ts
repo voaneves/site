@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { engage } from './lib/site';
+import { engage, lateDone } from './lib/site';
 
 const CHUNK = /\/_astro\/smooth\./;
 const track = (page: Page) => {
@@ -17,10 +17,10 @@ const arm = async (page: Page) => {
   await res;
   await page.waitForFunction(
     () => (window as unknown as { __vnSmooth?: boolean }).__vnSmooth === false
-      && 'late' in document.documentElement.dataset
       && 'fontsReady' in document.documentElement.dataset
       && document.documentElement.dataset.scrollFx !== undefined,
   );
+  await lateDone(page);
   let prev = -1;
   await expect.poll(async () => { const v = await y(page); const same = v === prev; prev = v; return same; }, { intervals: [150] }).toBe(true);
 };

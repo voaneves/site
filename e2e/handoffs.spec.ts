@@ -1,5 +1,5 @@
 import { inflateSync } from 'node:zlib';
-import { engage } from './lib/site';
+import { engage, lateDone } from './lib/site';
 import { test, expect, type Page } from '@playwright/test';
 
 // N animation frames: scroll-driven styles are current after a frame, no wall-clock sleep.
@@ -257,7 +257,7 @@ test.describe('handoffs, no timelines', () => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto('/');
-    await page.waitForFunction(() => 'late' in document.documentElement.dataset); // idle work has run
+    await lateDone(page); // idle work has run
     await frames(page);
     expect(await page.evaluate(() => document.documentElement.dataset.scrollFx ?? null)).toBeNull();
     ident(await probe(page));
