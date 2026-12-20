@@ -27,7 +27,7 @@
     /* Sink & lift (hero -> about): the inner lags, a decorative scrim darkens the ground. */
     .vn-hero__inner, .vn-hero::after { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); animation-range: 0 100svh; }
     .vn-hero__inner { animation-name: u-sink; }
-    .vn-hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--g-bg, #0a0a0a); opacity: 0; animation-name: u-scrim; }
+    .vn-hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--g-bg, #0a0a0a); opacity: 0; visibility: hidden; animation-name: u-scrim; }
     .vn-hero:focus-within::after { animation: none; opacity: 0; }
     .vn-hero__inner:focus-within, .vn-site-footer__inner:focus-within { animation: none; }
     /* Counter-drift, Hand-under, Sinal set: containers drift against the scroll as they leave. */
@@ -39,7 +39,8 @@
        chip already hangs ~14 px into that padding (measured room under the content: 82 px of 96 at desktop, 65 of 48+
        on phones). So the content never reaches the hero's bottom edge, and it stays fully visible while on screen. */
     @keyframes u-sink { to { translate: 0 calc(clamp(var(--vn-space-8), 7vw, var(--vn-space-11)) - 1.5rem); } }
-    @keyframes u-scrim { 45% { opacity: 0; } to { opacity: .55; } }
+    /* The scrim stays hidden until it starts to show, so at rest it is not a layer over the hero text. */
+    @keyframes u-scrim { 0%, 45% { opacity: 0; visibility: hidden; } to { opacity: .55; visibility: visible; } }
     @keyframes u-wedge { from { scale: 1 0; } }
     @keyframes u-arch { from { scale: 1 2.2; } }
     @keyframes u-shut { from { clip-path: inset(0 12vw round 2rem); } to { clip-path: inset(0 round 0); } }

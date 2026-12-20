@@ -16,16 +16,18 @@ const inView = (id: string) => (page: import('@playwright/test').Page) =>
 for (const width of WIDTHS) {
   test(`content-visibility seeds stay within ${TOLERANCE * 100}% of real section heights at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    const rows: { id: string; seed: number; real: number }[] = [];
+    const rows: { id: string; seed: number; real: number; laidOut: boolean }[] = [];
     for (const path of ['/', '/en/']) {
       await page.goto(path);
       await page.waitForFunction(() => document.documentElement.dataset.scrollFx !== undefined);
       const r = await page.evaluate(async (ids) => {
         const seeds = ids.map((id) => parseFloat(getComputedStyle(document.getElementById(id)!).getPropertyValue('--ci')));
+        // A section that is always laid out (the pinned Jornada, sections/journey-reserve.css) never shows its seed.
+        const laidOut = ids.map((id) => getComputedStyle(document.getElementById(id)!).contentVisibility === 'visible');
         document.documentElement.classList.add('vn-cv-off');
         await document.fonts.ready;
         await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 300)));
-        return ids.map((id, i) => ({ id, seed: seeds[i], real: Math.round(document.getElementById(id)!.getBoundingClientRect().height) }));
+        return ids.map((id, i) => ({ id, seed: seeds[i], laidOut: laidOut[i], real: Math.round(document.getElementById(id)!.getBoundingClientRect().height) }));
       }, IDS);
       for (const x of r) {
         const prev = rows.find((y) => y.id === x.id);
@@ -33,7 +35,7 @@ for (const width of WIDTHS) {
         else prev.real = Math.max(prev.real, x.real);
       }
     }
-    const drift = rows.filter((x) => Math.abs(x.real - x.seed) / x.real > TOLERANCE);
+    const drift = rows.filter((x) => !x.laidOut && Math.abs(x.real - x.seed) / x.real > TOLERANCE);
     const fresh = rows.map((x) => `#${x.id}{--ci:${x.real}px}`).join('');
     expect(drift, `stale seeds at ${width}px; update render-cost.css with: ${fresh}`).toEqual([]);
   });

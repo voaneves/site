@@ -2,7 +2,20 @@ import { test, expect, type Page } from '@playwright/test';
 import { engage, lateDone } from './lib/site';
 
 const late = async (page: Page) => { await engage(page); await lateDone(page); };
-const pct = (page: Page) => page.evaluate(() => Number(getComputedStyle(document.querySelector('.vn-rail__n')!).getPropertyValue('--vn-p')));
+// --vn-y = section index x 100 + percent of that section scrolled past the scroll-padding line ("Y 0412"); the view
+// timelines keep the default inset (auto = the scroller's scroll-padding), so a section reads "Y n00" where its anchor lands
+const y = (page: Page) => page.evaluate(() => Number(getComputedStyle(document.querySelector('.vn-rail__n')!, '::after').getPropertyValue('--vn-y')));
+// the same figure measured from layout: the section under the scroll-padding line and how far through it that line is
+const expectedY = (page: Page) =>
+  page.evaluate(() => {
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const ids = ['inicio', 'quem-sou', 'numeros', 'expertise', 'jornada', 'projetos', 'servicos', 'perguntas', 'contato'];
+    for (let i = ids.length - 1; i >= 0; i--) {
+      const r = document.getElementById(ids[i])!.getBoundingClientRect();
+      if (r.top <= pad) return i * 100 + Math.min(100, ((pad - r.top) / r.height) * 100);
+    }
+    return 0;
+  });
 const to = (page: Page, f: number) =>
   page.evaluate(async (q) => {
     scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * q, behavior: 'instant' });
@@ -21,10 +34,13 @@ test.describe('scroll rail', () => {
       await expect(rail).toBeVisible();
       await expect(rail).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('#vn-scroll-progress')).toBeHidden();
-      expect(await pct(page)).toBe(0);
+      // the hero starts above the scroll-padding line, so the top already reads a few percent into section 0
+      expect(Math.abs((await y(page)) - (await expectedY(page)))).toBeLessThanOrEqual(2);
+      expect(await y(page)).toBeLessThan(10);
       await to(page, 0.5);
-      expect(await pct(page)).toBeGreaterThanOrEqual(48);
-      expect(await pct(page)).toBeLessThanOrEqual(51);
+      const want = await expectedY(page);
+      expect(want).toBeGreaterThanOrEqual(100);
+      expect(Math.abs((await y(page)) - want)).toBeLessThanOrEqual(2);
       const line = await page.locator('.vn-rail__line i').evaluate((e) => parseFloat(getComputedStyle(e).scale.split(' ')[1] ?? '1'));
       expect(line).toBeGreaterThan(0.45);
       expect(line).toBeLessThan(0.55);

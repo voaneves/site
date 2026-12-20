@@ -311,6 +311,7 @@ and 5, about 170 B); (3) drop the two words of the preloader, keeping the hairli
 | C5 | 31281 | 13148 | 4865 | 18428 | Scroll rail with live percentage on wide screens (before: html 31246, inlineCss 13148, first-load 4866, lazy 17912 measured on a clean build); home +35 B html, nothing inline, +516 B lazy total (late chunk 1594 B gz, cap 1792 unchanged); en html 30706 (before 30670); cue text is generated content (axe cannot model the blend colour); no cap changed |
 | A8 | 31281 | 13148 | 4865 | 18428 | Case hero preload plus 800 px webp variants (before: case caato html 21820, inlineCss 13566); home unchanged; case page caato html 21978 (+158 B gz), inlineCss 13566 unchanged; seven new static files public/assets/img/port/*-800.webp (6.9 to 13.7 KB) |
 | Jury pass | 32680 | 13470 | 5564 | 24528 | 2026-12 jury fixes (see "Jury pass" at the end). 40 unused brand tokens added to the css-purge denylist to pay for the phone hero, red-ground contrast and transition caption; `late` cap 2304 -> 2816 (logo, crumb and thumbnail hovers, progressive section layout); case page caato: html 22797, inlineCss 14067 |
+| Jury round 7 | 32463 | 13821 | 5562 | 24627 | Rail readout reads like the section stamps ("Y 0412": one named view timeline per section, one additive keyframe; the page-wide `--vn-p` percentage is gone); `late` 2894 B gz, cap 2816 -> 3072, lazy total cap 24576 -> 24832; contact band bottom padding and the phone hero coordinate line removed; case page boas-obras inlineCss 14333 (cap 14336) |
 
 ## Brand deviations
 
@@ -4255,3 +4256,22 @@ The fifth blind critic ranked seven items. Three are changes; the rest are measu
 | 7 | Skill cards end in uneven dead space | Each card closes on a ledger line: a hairline to its chip count (a CSS counter), pinned to the card's foot. `sections/expertise.css` |
 
 Budget: the home HTML sits at its 32 KiB cap, so the bytes came from the home's own payload: the theme script is minified in the source (`layouts/Base.astro`), the unused `.vn-sec-tag-dark` rule is gone, the `.vn-beat` entrance moved to `sections/beat.css` (imported by the privacy and 404 pages only, and unlayered, see R2), and `.vn-case-grid > *` moved to `sections/case.css`. Items 4 (phone hero coordinate line), 5 (phone settle time) and 6 (a transition on case-to-list links) cost home bytes or client JS and stay open.
+
+### Sixth round (2026-12, jury round 7)
+
+Two blind critics (mean 7.8) ranked fifteen items between them; the overlaps are merged here.
+
+| Finding | Change |
+|---|---|
+| The coordinates sit still while the page moves | The wide-screen rail counter now reads like the section stamps: `Y 0412` is section 04, 12% past the scroll-padding line (the view timelines keep the default inset, so a section reads `Y n00` exactly where its anchor link lands). One named view timeline per section and one additive keyframe (`animation-composition: add`) sum to section x 100 + percent; a `@counter-style` pads it to four digits. The page-wide percentage (`--vn-p`) is gone. `late/rail.css`, `scripts/late.ts` |
+| Two Victors overlap mid-transition (PT/EN switch) | The bar, the hero name and the portrait stage hold still and morph in place during a typed `nav` push, their text swapping in one cut; unpaired elements wait for the wipe, and the old page dims as it rides up. `sections/transitions.css` |
+| The services arc draws on every card at rest | It draws on hover or keyboard focus only. `sections/services.css` |
+| A slab of empty red closes the contact band | The note is the band's last line; the bottom padding drops from the section rhythm to 64 px. `sections/contact.css` |
+| The phone hero spends a line on coordinates before the name | The coordinate line is hidden below 48em; the status pill and kicker already place the page. `sections/hero.css` |
+| Layout shifts when the pinned Jornada arrives | Its runway height is reserved from the first layout in an inline, home-only sheet (`sections/journey-reserve.css`, unlayered, see R2), not when the motion sheet lands. |
+| Scrims and spent ink layers sit over text at rest | They are `visibility: hidden` until they show, so contrast checkers read the real ground. `late/hover.css`, `fx/handoff.css`, `fx/text.css` |
+| Colour pairs for review | Measured: labels 5.58:1 on beige, 7.2:1 and up on cream and dark. axe still lists the Jornada cards off to the right (clipped by the pinned section, so their ground cannot be computed) and text inside SVG images. No change. |
+| Jornada gives no paging cue | It has one: drag hint, `01 / 09` counter, previous and next buttons. No change. |
+| The MTE case image is a flat red slab around a mockup | The red is part of the bitmap; a CSS crop costs inline bytes the case pages do not have (14333 of 14336 B). Needs a new source image. |
+
+Budget: the case pages' inline CSS is 14333 B gz against a 14336 cap (`contact.css` is shared), so any new global CSS byte needs a matching cut or a justified cap raise. The `late` chunk is 2894 B gz (cap 2816 -> 3072) and the lazy total 24627 B gz (cap 24576 -> 24832) for the rail readout; see the Budgets table. The Jornada height reserve (`sections/journey-reserve.css`) applies only under `html.js`: without JS the pin's sheet never arrives. Left open: one oversized type-led figure, a signature interaction on the project list, a shorter phone page (services and Jornada at 390 px).
