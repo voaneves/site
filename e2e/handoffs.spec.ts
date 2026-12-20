@@ -117,13 +117,14 @@ test.describe('handoffs, timelines', () => {
 
   test('4 Side shutter: #jornada opens from the sides', async ({ page }) => {
     await ready(page);
-    const a = await at(page, '#jornada', 'entry', 0.02, 'clipPath');
-    const b = await at(page, '#jornada', 'entry', 0.5, 'clipPath');
-    const c = await at(page, '#jornada', 'entry', 1, 'clipPath');
+    // The shutter runs over entry 0-35%, so the panel is open before it reaches mid-screen.
+    const a = await at(page, '#jornada', 'entry', 0, 'clipPath');
+    const b = await at(page, '#jornada', 'entry', 0.15, 'clipPath');
+    const c = await at(page, '#jornada', 'entry', 0.4, 'clipPath');
     expect(num(a, 1)).toBeGreaterThan(150); // 12vw at 1440 = 173px
     expect(num(b, 1)).toBeLessThan(num(a, 1));
     expect(num(b, 1)).toBeGreaterThan(0);
-    expect(c).not.toBe(a);
+    expect(num(c, 1) || 0).toBe(0);
   });
 
   test('5 Hand-under: first journey container scales down and lifts', async ({ page }) => {
