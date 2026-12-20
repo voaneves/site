@@ -34,11 +34,7 @@ function undefer(): void {
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 16));
   const step = () => {
     if (performance.now() - moved < 300) return void setTimeout(step, 300);
-    if (!secs.length) {
-      removeEventListener('scroll', onScroll);
-      document.documentElement.dataset.late = ''; // ready flag: tests wait on it
-      return;
-    }
+    if (!secs.length) return removeEventListener('scroll', onScroll);
     // Nearest to the middle of the screen first, re-aimed every slot: the visitor may have moved since the last one.
     const y = scrollY + innerHeight / 2;
     const far = (e: HTMLElement) => Math.abs(e.offsetTop + e.offsetHeight / 2 - y);

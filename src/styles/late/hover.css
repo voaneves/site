@@ -4,7 +4,7 @@
 /* Button hover colours (were a string in main.ts). */
 .vn-hero-btn-ghost:hover:not(:disabled) { background-color: var(--hero-btn-fg); border-color: var(--hero-btn-fg); color: var(--g-bg); }
 .vn-hero-btn-cv:hover:not(:disabled) { background-color: color-mix(in srgb, var(--hero-btn-fg) 12%, transparent); color: var(--hero-btn-fg); }
-[data-surface="signal"] .vn-btn--primary:hover:not(:disabled) { background-color: var(--vn-cream); color: var(--vn-ink); box-shadow: var(--vn-shadow-lift); }
+:is([data-surface="signal"], [data-ground="signal"]) .vn-btn--primary:hover:not(:disabled) { background-color: var(--vn-cream); color: var(--vn-ink); box-shadow: var(--vn-shadow-lift); }
 .vn-contact-secondary:hover:not(:disabled) { background-color: var(--vn-ink); border-color: var(--vn-ink); color: var(--vn-cream); }
 
 /* Case pages: spec-row wipe and pager lift (were a string in main.ts). */
@@ -89,10 +89,8 @@
   /* Contact band (red): the label stays ink and the fill is cream, so the label keeps 4.6:1 on red and 16:1 on cream
      at every frame (cream on red is only 3.6:1 while the flipped label is still over the unfilled part). */
   .vn-contact-secondary { --fill: var(--vn-cream); --fill-fg: var(--vn-ink); }
-}
 
-/* Motion cues where hover was colour only: the back arrow nudges home, the theme glyph turns half a circle. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Motion cues where hover was colour only: the back arrow nudges home, the theme glyph turns half a circle. */
   .vn-case-back > span:first-child, #vn-theme-toggle svg { display: inline-block; transition: transform .45s cubic-bezier(.25, 1, .5, 1); }
   .vn-case-back:is(:hover, :focus-visible) > span:first-child { transform: translateX(-4px); }
   #vn-theme-toggle:is(:hover, :focus-visible) svg { transform: rotate(180deg); }
