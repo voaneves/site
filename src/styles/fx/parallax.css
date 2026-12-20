@@ -15,5 +15,15 @@
     /* Longhands only, no duration/delay: the minifier folds longhands into the shorthand, and Chrome drops view()/scroll() there. */
     .vn-hero-portrait__canvas, .vn-hero-portrait__img { animation-timeline: scroll(root); animation-range: 0 100svh; }
     .vn-project-row__media img { animation-timeline: view(); animation-range: cover; }
+    /* The cover trace resolves as its card enters: the noise starts 2.6x louder, growing up from its floor (each
+       use carries that origin, as fill-box would leave out its x/y), and settles;
+       then the red step draws.
+       Both end once the card is fully in, so a card on screen always shows the finished trace. */
+    @keyframes vn-nz { from { scale: 1 2.6; } }
+    @keyframes vn-st { 0%, 55% { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    .vn-project-row__media { view-timeline-name: --vn-pc; }
+    .vn-project-cover__trace use { animation-name: vn-nz; }
+    .vn-project-cover__trace > path { animation-name: vn-st; }
+    .vn-project-cover__trace use, .vn-project-cover__trace > path { animation-timing-function: ease-out; animation-fill-mode: both; animation-timeline: --vn-pc; animation-range: entry 15% entry 100%; }
   }
 }
