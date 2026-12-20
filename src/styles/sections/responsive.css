@@ -37,6 +37,16 @@
       grid-template-columns: 1fr;
     }
 
+    /* Stacked: the CTA row sits right above the photo, so the seal moves beside the card instead of over it, and the chip follows the card in from the edge. */
+    .vn-hero-badge {
+      left: calc(50% + 194px);
+      top: 0;
+    }
+
+    .vn-hero-chip--tl {
+      left: calc(50% - 260px);
+    }
+
     .vn-bento-grid .vn-service-card {
       grid-column: span 3;
     }

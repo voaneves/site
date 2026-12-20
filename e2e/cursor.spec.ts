@@ -307,12 +307,23 @@ test.describe('cursor: state machine', () => {
     await page.mouse.move(300, 450, { steps: 4 });
     await expect(cursor(page)).toHaveAttribute('data-ground', 'signal');
     await expect(page.locator('.vn-cursor i')).toHaveCSS('background-color', 'rgb(10, 10, 10)');
+    // the dark theme's cream pill must not win over the signal ground (ink on red in both themes)
+    await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
+    await expect(page.locator('.vn-cursor__pill b')).toHaveCSS('background-color', 'rgb(10, 10, 10)');
     await page.mouse.move(800, 120, { steps: 4 });
     await expect(cursor(page)).not.toHaveAttribute('data-ground', 'signal');
   });
 
-  test('over the always-dark hero the pill is the light variant (data-ground=ink), even on the light theme', async ({ page }) => {
+  test('the home hero is paper on the light theme, so the pill stays dark there; the always-dark case hero inverts it', async ({ page }) => {
     await page.goto('/');
+    await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+    await wake(page, 300, 300);
+    await page.mouse.move(320, 320, { steps: 3 });
+    // the handler has run on this point (state idle) and found no ground: an empty value, not a missing attribute
+    await expect(cursor(page)).toHaveAttribute('data-state', 'idle');
+    await expect(cursor(page)).toHaveAttribute('data-ground', '');
+    await expect(page.locator('.vn-cursor__pill b')).not.toHaveCSS('background-color', 'rgb(244, 234, 212)');
+    await page.goto('/projetos/mte/');
     await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
     await wake(page, 300, 300);
     await page.mouse.move(320, 320, { steps: 3 });
