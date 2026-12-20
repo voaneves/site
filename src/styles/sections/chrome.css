@@ -76,6 +76,15 @@
   }
 
   .vn-navbar[data-ground="signal"] .vn-navbar__link { color: var(--vn-ink); }
+
+  /* The primary pill is ink, so on an ink ground (dark theme, inverse surfaces) it turns cream to keep its shape;
+     red grounds keep the ink pill. */
+  .vn-btn--primary {
+    --vn-button-primary-bg: light-dark(var(--vn-ink), var(--vn-cream));
+    --vn-button-primary-fg: light-dark(var(--vn-cream), var(--vn-ink));
+  }
+  [data-surface="inverse"] .vn-btn--primary { --vn-button-primary-bg: var(--vn-cream); --vn-button-primary-fg: var(--vn-ink); }
+  :is([data-surface="signal"], [data-ground="signal"]) .vn-btn--primary { --vn-button-primary-bg: var(--vn-ink); --vn-button-primary-fg: var(--vn-cream); }
   .vn-contact-band :is(.vn-contact-sub, .vn-contact-note) { font-weight: 500; }
 
   .vn-navbar__link.is-active::after {

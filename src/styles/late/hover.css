@@ -25,15 +25,16 @@
   [data-fx="roll"]:hover > span > span { transform: translateY(-100%); }
 }
 /* Logo: the V mark tips over and the wordmark steps after it. Case breadcrumb: the nav's underline wipe. */
-.vn-navbar__brand svg > g { transform-box: fill-box; transform-origin: center; }
-.vn-navbar__brand:is(:hover, :focus-visible) svg > g { rotate: -20deg; }
+/* Rotate the disc and dot, not the group: CSS transform-origin would also move the group's scale attribute. */
+.vn-navbar__brand g > * { transform-origin: 256px 256px; }
+.vn-navbar__brand:is(:hover, :focus-visible) g > * { rotate: -20deg; }
 .vn-navbar__brand:is(:hover, :focus-visible) text { translate: 3px 0; }
 .vn-case-crumb a { position: relative; }
 .vn-case-crumb a::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; }
 .vn-case-crumb a:is(:hover, :focus-visible) { color: var(--vn-cream); }
 .vn-case-crumb a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: no-preference) {
-  .vn-navbar__brand svg > g, .vn-navbar__brand text { transition: rotate .5s var(--vn-ease-spring), translate .5s var(--vn-ease-spring); }
+  .vn-navbar__brand :is(g > *, text) { transition: rotate .5s var(--vn-ease-spring), translate .5s var(--vn-ease-spring); }
   .vn-case-crumb a::after { transition: transform .5s cubic-bezier(.25, 1, .5, 1); }
 }
 
