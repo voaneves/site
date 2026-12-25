@@ -9,7 +9,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@voaneves/brand": "file:./vendor/voaneves-brand-1.0.0.tgz",
-    "astro": "^7.5.2"
+    "astro": "^7.5.3"
   },
   "scripts": {
     "dev": "astro dev",
@@ -24,12 +24,13 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "typescript": "^7.1.2",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.176.2"
   },
   "overrides": {
     "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
     "miniflare": {
       "ws": "^8.23.1"
     }
